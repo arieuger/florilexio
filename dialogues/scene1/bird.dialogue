@@ -1,6 +1,24 @@
 ~ bird_give_clock
-bird: Nin auga nin viño teño,\npero téñoche un consello:
-O tempo todo o trae e todo o leva.\nNunca ten présa, pero sempre chega.
-Non quites ollos ao reloxo e trae as herbas\nantes que se faga noite pecha. 
-do InventoryManager.add_item("wristwatch", 1)
+bird: Non teño auga nin viño, só este conselliño\:
+=>< bird_clock_advice
+=> END
+
+~ bird_clock_advice
+bird: O tempo todo o trae e todo o leva.\nNunca ten présa, pero sempre chega.
+Non quites ollos ao reloxo e trae as herbas\nantes da noite pecha.
+if not InventoryManager.has_item("wristwatch", 1):
+	do InventoryManager.add_item("wristwatch", 1)
+=> END
+
+~ bird_hiperico_recipe
+if ConversationHistory.has_finished(&"bird_give_clock"):
+	bird: Pío de novo!
+else:
+	bird: Pío!
+bird: A untura que procuras non se fai voando. 40 días e 40 noites. Deixa aquí estas flores a macerar ata que teñan a cor do sangue…
+Entrementres, leva uns pétalos para facer fregas. Para saír do paso, hanche apañar.
+if not ConversationHistory.has_finished(&"bird_give_clock"):
+	bird: Escoita un consello antes de engalar\:
+	=>< bird_clock_advice
+	do ConversationHistory.record_completed_conversation(&"bird_give_clock")
 => END

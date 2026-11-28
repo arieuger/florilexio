@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://cpxge4at5rapc" path="res://scripts/world/grass_area.gd" id="26_y4r3u"]
 [ext_resource type="PackedScene" uid="uid://cn0kbnywofiwo" path="res://scenes/world/firefly.tscn" id="30_sl8ky"]
 [ext_resource type="Resource" uid="uid://bxu2hh44ed7j7" path="res://resources/dialogues/park/wind.tres" id="31_52hl2"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/plants/fiuncho.tscn" id="fiuncho_plant"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_left"]
 a = Vector2(0, 104)
@@ -358,10 +359,15 @@ collection_id = &"romeu1"
 position = Vector2(214, 149)
 collection_id = &"herba_luisa1"
 
+[node name="Fiuncho" parent="YSortables" instance=ExtResource("fiuncho_plant")]
+position = Vector2(226, 149)
+collection_id = &"fiuncho1"
+collection_info_title = "fiuncho_collected"
+
 [node name="Hiperico" parent="YSortables" unique_id=1109796564 instance=ExtResource("15_rs8wy")]
 position = Vector2(102, 134)
 collection_id = &"hiperico1"
-pre_collection_conversation = ExtResource("17_wmh8e")
+post_collection_conversation = ExtResource("17_wmh8e")
 
 [node name="DialogueSpeaker" type="Marker2D" parent="YSortables/Hiperico" unique_id=1104115569]
 position = Vector2(11, -16)

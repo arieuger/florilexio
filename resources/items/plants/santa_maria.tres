@@ -9,9 +9,15 @@ script = ExtResource("2_dtbvf")
 id = &"name"
 text = "Herba da Nosa Señora"
 
+[sub_resource type="Resource" id="KnowledgeFragment_tradition"]
+script = ExtResource("2_dtbvf")
+id = &"tradition"
+knowledge_type = 8
+text = "Marcapáxinas dos Sagrados Libros. «Santa María, madre de Dios, / comemos o caldo, rezádeo vós»."
+
 [resource]
 script = ExtResource("3_inim1")
-knowledge_fragments = Array[ExtResource("2_dtbvf")]([SubResource("KnowledgeFragment_name")])
+knowledge_fragments = Array[ExtResource("2_dtbvf")]([SubResource("KnowledgeFragment_name"), SubResource("KnowledgeFragment_tradition")])
 collection_requirements = Array[StringName]([&"name"])
 is_magic = true
 id = &"santa_maria"

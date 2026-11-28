@@ -406,6 +406,8 @@ offset = Vector2(-43, -37)
 [node name="Dedaleira" parent="YSortables" unique_id=1542834651 instance=ExtResource("22_qpub8")]
 position = Vector2(100, 143)
 collection_id = &"dedaleira1"
+override_collection_requirements = true
+collection_requirements_override = Array[StringName]([&"name"])
 collection_miss_time_cost_blocks = 0.0
 
 [node name="LightCable" type="Sprite2D" parent="." unique_id=1331177286]

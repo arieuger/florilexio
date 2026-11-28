@@ -32,6 +32,7 @@
 [ext_resource type="Script" uid="uid://ddytux25u342j" path="res://scripts/world/area_camera_config.gd" id="31_camera"]
 [ext_resource type="Texture2D" uid="uid://15ykwaabqvhb" path="res://assets/sprites/ui/buttons/hovered_next_space_arrow.png" id="32_vm2rq"]
 [ext_resource type="Texture2D" uid="uid://0wtfq7w35qc2" path="res://assets/sprites/ui/buttons/pressed_next_space_arrow.png" id="33_iaic6"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/plants/santa_maria.tscn" id="santa_maria_plant"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_ycdy4"]
 a = Vector2(0, 76)
@@ -546,6 +547,11 @@ polygon = PackedVector2Array(0, 2, 11, 2, 11, 1, 43, 1, 43.000004, 0.1053524, 52
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="YSortables/SchoolGate/StaticBody2D" unique_id=1610972094]
 position = Vector2(62, 1)
 polygon = PackedVector2Array(0, 0, 6, 0, 6, 1, 64, 1, 64, 0.18919182, 90, 0, 90, -18, 91, -18, 91, -35, 87, -35, 87, -26, 86, -26, 86, -4, 64, -4, 64, -2, 6, -2, 6, -3, 0, -3)
+
+[node name="SantaMaria" parent="YSortables" instance=ExtResource("santa_maria_plant")]
+position = Vector2(182, 126)
+collection_id = &"santa_maria1"
+collection_info_title = "santa_maria_collected"
 
 [node name="SchoolBoard" parent="YSortables" unique_id=122154945 instance=ExtResource("5_4c57u")]
 position = Vector2(194, 117)

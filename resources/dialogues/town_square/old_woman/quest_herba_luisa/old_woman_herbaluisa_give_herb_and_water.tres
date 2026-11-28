@@ -9,3 +9,4 @@ conversation_id = &"old_woman_herbaluisa_give_herb_and_water"
 dialogue_resource = ExtResource("1_i72u6")
 start_title = "give_herb_and_water"
 initial_speaker_id = &"old_woman"
+time_cost_blocks = 1.0

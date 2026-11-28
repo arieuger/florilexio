@@ -8,4 +8,6 @@ do FlorilexioManager.unlock_knowledge("herba_luisa", "locations")
 do FlorilexioManager.unlock_knowledge("romeu", "name")
 do FlorilexioManager.unlock_knowledge("romeu", "base_description")
 do FlorilexioManager.unlock_knowledge("romeu", "locations")
+do FlorilexioManager.unlock_knowledge("herba_luisa", "visual_reference")
+do FlorilexioManager.unlock_knowledge("romeu", "visual_reference")
 => END

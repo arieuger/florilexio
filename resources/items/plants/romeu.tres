@@ -24,9 +24,15 @@ knowledge_type = 4
 text = "Nos bancais de aromáticas do parque"
 metadata/_custom_type_script = "uid://doq0kbgt7al22"
 
+[sub_resource type="Resource" id="KnowledgeFragment_visual_reference"]
+script = ExtResource("2")
+id = &"visual_reference"
+knowledge_type = 2
+illustration = ExtResource("3_icon")
+
 [resource]
 script = ExtResource("1")
-knowledge_fragments = Array[ExtResource("2")]([SubResource("KnowledgeFragment_name"), SubResource("Resource_q7jl2"), SubResource("Resource_qpgio")])
+knowledge_fragments = Array[ExtResource("2")]([SubResource("KnowledgeFragment_name"), SubResource("Resource_q7jl2"), SubResource("Resource_qpgio"), SubResource("KnowledgeFragment_visual_reference")])
 collection_requirements = Array[StringName]([&"name", &"base_description"])
 is_magic = true
 id = &"romeu"

@@ -26,9 +26,15 @@ text = "Croques ou milicroques, estraloques, estalotes, dixitais ou dedaleiras, 
 Abeluria (nome compartido co hipérico)."
 metadata/_custom_type_script = "uid://doq0kbgt7al22"
 
+[sub_resource type="Resource" id="KnowledgeFragment_popping"]
+script = ExtResource("2")
+id = &"popping"
+knowledge_type = 8
+text = "Pecha a campá cunha man e o tálamo coa outra. Preme e estala."
+
 [resource]
 script = ExtResource("1")
-knowledge_fragments = Array[ExtResource("2")]([SubResource("KnowledgeFragment_name"), SubResource("Resource_iraxq"), SubResource("Resource_aanv1")])
+knowledge_fragments = Array[ExtResource("2")]([SubResource("KnowledgeFragment_name"), SubResource("Resource_iraxq"), SubResource("Resource_aanv1"), SubResource("KnowledgeFragment_popping")])
 collection_requirements = Array[StringName]([&"name", &"base_description"])
 is_magic = true
 id = &"dedaleira"

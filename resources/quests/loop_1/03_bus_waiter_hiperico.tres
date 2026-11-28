@@ -45,13 +45,20 @@ description = "Dalle un pouco de hipérico á persoa do autobús. Pode facer unh
 event_type = 5
 target_type = 1
 target_id = &"hiperico"
-item_submission_mode = 1
 metadata/_custom_type_script = "uid://djwof256m8rue"
+
+[sub_resource type="Resource" id="bird_recipe"]
+script = ExtResource("2_nyhvl")
+objective_id = &"hear_bird_hiperico_recipe"
+description = "Pregúntalle ao paxariño pola untura."
+event_type = 2
+target_type = 3
+target_id = &"bird_hiperico_recipe"
 
 [resource]
 script = ExtResource("3_tdf0l")
 quest_id = &"03_bus_waiter_hiperico"
-objectives = Array[ExtResource("2_nyhvl")]([SubResource("Resource_3nbkj"), SubResource("Resource_3h7hg"), SubResource("Resource_6g4ee"), SubResource("Resource_tdf0l")])
+objectives = Array[ExtResource("2_nyhvl")]([SubResource("Resource_3nbkj"), SubResource("Resource_3h7hg"), SubResource("Resource_6g4ee"), SubResource("bird_recipe"), SubResource("Resource_tdf0l")])
 objective_groups = Array[ExtResource("1_6g4ee")]([SubResource("Resource_nyhvl")])
 quest_type = 1
 description = "A quen espera o autobús viríalle ben un hipérico para curar a bocha"

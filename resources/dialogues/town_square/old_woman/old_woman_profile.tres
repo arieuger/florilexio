@@ -17,6 +17,8 @@
 [ext_resource type="Resource" uid="uid://bo50q56yv708k" path="res://resources/dialogues/town_square/old_woman/quest_hiperico/old_woman_bus_waiter_hiperico_second_showing_herb.tres" id="14_aaun5"]
 [ext_resource type="Resource" uid="uid://lhft6ihf2pmh" path="res://resources/dialogues/town_square/old_woman/quest_herba_luisa/old_woman_herbaluisa_give_herb_and_water.tres" id="15_bt6ah"]
 [ext_resource type="Script" uid="uid://bmc7bf1pxype4" path="res://scripts/dialogue/conditions/conversation_finished_condition.gd" id="15_qqofs"]
+[ext_resource type="Resource" path="res://resources/dialogues/town_square/old_woman/quest_fountain_water/old_woman_ask_for_water.tres" id="conv_empty_bottle"]
+[ext_resource type="Resource" path="res://resources/dialogues/town_square/old_woman/quest_herba_luisa/old_woman_herbaluisa_needs_water.tres" id="conv_infusion_needs_water"]
 
 [sub_resource type="Resource" id="Resource_vpk1j"]
 script = ExtResource("1_apnri")
@@ -126,7 +128,7 @@ expected_status = 2
 
 [sub_resource type="Resource" id="Resource_yg2dn"]
 script = ExtResource("5_osdha")
-conditions = Array[ExtResource("2_y2sws")]([SubResource("Resource_glvj0")])
+conditions = Array[ExtResource("2_y2sws")]([SubResource("Resource_glvj0"), SubResource("Resource_qqofs")])
 metadata/_custom_type_script = "uid://b7quctdo3ui46"
 
 [sub_resource type="Resource" id="Resource_hvw4d"]
@@ -137,9 +139,9 @@ repeatable = true
 condition_group = SubResource("Resource_yg2dn")
 
 [sub_resource type="Resource" id="Resource_3eu3v"]
-script = ExtResource("6_75ost")
-quest_id = &"03_bus_waiter_hiperico"
-objective_id = &"get_hiperico"
+script = ExtResource("7_6wpjk")
+target_type = 1
+target_id = &"hiperico"
 
 [sub_resource type="Resource" id="Resource_2stbe"]
 script = ExtResource("5_osdha")
@@ -179,14 +181,9 @@ script = ExtResource("4_vpk1j")
 quest_id = &"04_get_herba_luisa_to_mundo"
 
 [sub_resource type="Resource" id="Resource_oj34v"]
-script = ExtResource("6_75ost")
-quest_id = &"04_get_herba_luisa_to_mundo"
-objective_id = &"get_herba_luisa"
-
-[sub_resource type="Resource" id="Resource_svuu6"]
-script = ExtResource("6_75ost")
-quest_id = &"04_get_herba_luisa_to_mundo"
-objective_id = &"own_water"
+script = ExtResource("7_6wpjk")
+target_type = 1
+target_id = &"herba_luisa"
 
 [sub_resource type="Resource" id="Resource_6r81v"]
 script = ExtResource("15_qqofs")
@@ -195,7 +192,7 @@ metadata/_custom_type_script = "uid://bmc7bf1pxype4"
 
 [sub_resource type="Resource" id="Resource_jtmtx"]
 script = ExtResource("5_osdha")
-conditions = Array[ExtResource("2_y2sws")]([SubResource("Resource_d5lm6"), SubResource("Resource_oj34v"), SubResource("Resource_svuu6"), SubResource("Resource_6r81v")])
+conditions = Array[ExtResource("2_y2sws")]([SubResource("Resource_d5lm6"), SubResource("Resource_oj34v"), SubResource("Resource_qqofs"), SubResource("Resource_6r81v")])
 
 [sub_resource type="Resource" id="Resource_tpdc1"]
 script = ExtResource("1_apnri")
@@ -205,8 +202,41 @@ condition_group = SubResource("Resource_jtmtx")
 interaction_mode = 1
 selection_text = "[Darlle unhas follas de herbaluísa e a auga para que faga unha infusión]"
 
+[sub_resource type="Resource" id="empty_bottle"]
+script = ExtResource("7_6wpjk")
+target_id = &"plastic_bottle"
+
+[sub_resource type="Resource" id="no_water"]
+script = ExtResource("7_6wpjk")
+target_id = &"full_bottle_park_fountain"
+expected_has = false
+
+[sub_resource type="Resource" id="group_empty_bottle"]
+script = ExtResource("5_osdha")
+conditions = Array[ExtResource("2_y2sws")]([SubResource("empty_bottle")])
+
+[sub_resource type="Resource" id="entry_empty_bottle"]
+script = ExtResource("1_apnri")
+conversation = ExtResource("conv_empty_bottle")
+priority = 11
+condition_group = SubResource("group_empty_bottle")
+repeatable = true
+
+[sub_resource type="Resource" id="group_infusion_needs_water"]
+script = ExtResource("5_osdha")
+conditions = Array[ExtResource("2_y2sws")]([SubResource("Resource_d5lm6"), SubResource("Resource_6r81v"), SubResource("Resource_oj34v"), SubResource("no_water")])
+
+[sub_resource type="Resource" id="entry_infusion_needs_water"]
+script = ExtResource("1_apnri")
+conversation = ExtResource("conv_infusion_needs_water")
+priority = 95
+condition_group = SubResource("group_infusion_needs_water")
+interaction_mode = 1
+selection_text = "[Falarlle da herbaluísa]"
+repeatable = true
+
 [resource]
 script = ExtResource("2_jdbio")
 profile_id = &"old_woman"
-entries = Array[ExtResource("1_apnri")]([SubResource("Resource_vpk1j"), SubResource("Resource_dj41s"), SubResource("Resource_75ost"), SubResource("Resource_aaun5"), SubResource("Resource_3o8yu"), SubResource("Resource_hvw4d"), SubResource("Resource_jko0q"), SubResource("Resource_6l7ei"), SubResource("Resource_tpdc1")])
+entries = Array[ExtResource("1_apnri")]([SubResource("Resource_vpk1j"), SubResource("Resource_dj41s"), SubResource("Resource_75ost"), SubResource("Resource_aaun5"), SubResource("Resource_3o8yu"), SubResource("Resource_hvw4d"), SubResource("Resource_jko0q"), SubResource("Resource_6l7ei"), SubResource("Resource_tpdc1"), SubResource("entry_empty_bottle"), SubResource("entry_infusion_needs_water")])
 metadata/_custom_type_script = "uid://bxwrsx1p4sj8v"

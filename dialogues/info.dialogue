@@ -1,6 +1,17 @@
 ~ plant_collected
 Conseguiches {plant_name}! => END
 
+~ santa_maria_collected
+do FlorilexioManager.unlock_knowledge("santa_maria", "tradition")
+if InventoryManager.has_item("plastic_bottle", 1):
+	Auga das sete fontes… Ou alomenos dunha. Cando remate o día, deixa as herbas na auga, ao orballo e baixo a lúa… Auga!
+=> END
+
+~ fiuncho_collected
+if InventoryManager.has_item("plastic_bottle", 1):
+	Que ben cheira. Heino poñer en auga. Auga. Auga das sete fontes… Ou alomenos dunha. Cando o día estea a morrer, deixa as herbas na auga, a serenar baixo a lúa… Auga!
+=> END
+
 ~ final_game_intro
 %
 	Se arraiar, se arraiará

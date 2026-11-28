@@ -9,9 +9,27 @@ script = ExtResource("2")
 id = &"name"
 text = "Hipérico"
 
+[sub_resource type="Resource" id="KnowledgeFragment_identification"]
+script = ExtResource("2")
+id = &"identification"
+knowledge_type = 1
+text = "Hipérico, pericón ou herba das feridas. É dourada e espigada. Medra á beira dos camiños, en pradarías ou preto da auga."
+
+[sub_resource type="Resource" id="KnowledgeFragment_photosensitivity"]
+script = ExtResource("2")
+id = &"photosensitivity"
+knowledge_type = 5
+text = "Se tocaches a herba de San Xoán, escapa do sol."
+
+[sub_resource type="Resource" id="KnowledgeFragment_protection"]
+script = ExtResource("2")
+id = &"protection"
+knowledge_type = 8
+text = "Espantademos ou Fuga daemonum. Na tradición, queimábase para purificar e secábase para protexer o berce, o camiño e o fogar."
+
 [resource]
 script = ExtResource("1")
-knowledge_fragments = Array[ExtResource("2")]([SubResource("KnowledgeFragment_name")])
+knowledge_fragments = Array[ExtResource("2")]([SubResource("KnowledgeFragment_name"), SubResource("KnowledgeFragment_identification"), SubResource("KnowledgeFragment_photosensitivity"), SubResource("KnowledgeFragment_protection")])
 collection_requirements = Array[StringName]([&"name"])
 is_magic = true
 id = &"hiperico"

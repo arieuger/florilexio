@@ -28,6 +28,8 @@ class_name CollectablePlant
 @export_group("")
 
 @export var pre_collection_conversation: ConversationDefinition
+@export var post_collection_conversation: ConversationDefinition
+@export var collection_info_title := ""
 
 @onready var hover_sprite: Sprite2D = $HoverSprite
 @onready var name_label: Label = $NameLabel
@@ -130,7 +132,7 @@ func start_collection_minigame() -> void:
 		return
 
 	var result: MinigameResult = await coordinator.play_minigame(context)
-	_apply_collection_minigame_result(result)
+	await _apply_collection_minigame_result(result)
 	_on_collection_minigame_closed()
 
 
@@ -201,13 +203,20 @@ func _apply_collection_minigame_result(result: MinigameResult) -> void:
 		InventoryManager.AdditionMode.ACQUIRE,
 		_collection_id
 	)
-	_on_collection_minigame_completed()
+	await _on_collection_minigame_completed()
 
 
 func _on_collection_minigame_completed() -> void:
 	click_area.input_pickable = false
 	_fade_hover_to(0.0)
 	_set_name_label_visible(false)
+
+	if post_collection_conversation:
+		await DialogueBalloonCoordinator.play(post_collection_conversation, [self])
+
+	if not collection_info_title.is_empty():
+		if await DialogueBalloonCoordinator.show_info_dialogue(collection_info_title):
+			return
 
 	DialogueBalloonCoordinator.show_info_dialogue(
 		"plant_collected",

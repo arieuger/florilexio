@@ -1,5 +1,5 @@
 ~ hiperico_precollection
-hiperico: Espantademos, Fuga daemonum, hyper eikón.\nAfasto meigallos, espíritos e aparicións.
-Se me tocaches non mires o sol.\nQuéimame para a purificación
-ou sécame e ten singular protección\nno berce, camiño, fogar ou galpón
+hiperico: Zumzum zumzúm…\nSon a espantademos, a Fuga daemonum\nAfasto meigallos e males de ollo.
+Son o pericón.\nSe me coñeciches escapa do sol.\nQuéimame se buscas purificación\nou sécame e ten singular protección\nno berce, camiño, fogar ou galpón.
+do FlorilexioManager.unlock_knowledge("hiperico", "protection")
 => END

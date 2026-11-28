@@ -10,10 +10,9 @@ Uuuuuuuh….. Aaaaaaah….. Uuuuuuh……. Ooooaaaaah….
 => END
 
 ~ font_giving_bottle
-font: Irás ao abrente do día\na auga fresca catar
-da auga do paxariño\nque saúde che ha de dar” 
-do InventoryManager.add_item("full_bottle_park_fountain", 1)
+font: Gluglu gluglú…\nIrás ao abrente do día\na auga fresca catar\nda auga do paxariño\nque saúde che ha de dar.
 do InventoryManager.remove_item("plastic_bottle", 1)
+do InventoryManager.add_item("full_bottle_park_fountain", 1)
 => END
 
 ~ font_fallback

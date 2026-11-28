@@ -2,39 +2,37 @@
 bus_waiter: Se ves polo bus, pasou cedo esta mañá.\nCada día vén máis cedo… cando vén. => END
 
 ~ intro_bus_waiter
-bus_waiter: Se ves polo bus, pasou cedo esta mañá.\nCada día vén máis cedo… cando vén.
+bus_waiter: Se ves polo bus, pasou cedo esta mañá. Cada día vén máis cedo…
 player: ...
-bus_waiter: Herbas máxicas? Esas que ves son estalos.\nChámanse así porque as flores estalan, se sabes como facelo. 
-[shake rate=20 level=4]Pum![/shake]
-Disque onde medran xúntanse as meigas.\nBoas para o corazón e para facer o cacho.
-Teñen, como o demo, moitos nomes\: croques ou milicroques, estraloques,\nestalotes, sanxoáns, dixitais ou  dedaleiras…
-Hai que lles chama sanxoáns ou abelurias. Pero a abeluria,por aquí,\né outras desas herbas polas que preguntas, e non se parece nada ao estalo.
-do FlorilexioManager.unlock_knowledge("dedaleira", "other_names")
-do FlorilexioManager.unlock_knowledge("dedaleira", "base_description")
-player: ...
-bus_waiter: Hipérico  ou pericón. É dourada, espigada,\ne tamén medra por San Xoán.
-As follas teñen unhas bochas escuras que parecen buratiños\ne conteñen un aceite que disque ten propiedades medicinais.
-Chámanlle a herba das feridas porque é boa para curalas.\nBúscao á beira dos camiños, en pradarías ou preto do río.
-Ben me faría para esta chaga tan fea que me fixo o zapato…
-do FlorilexioManager.unlock_knowledge("hiperico", "name")
-do QuestManager.start_quest("03_bus_waiter_hiperico")
- => END
+bus_waiter: Herbas máxicas? Esas que ves son estalos. Chámanse así porque as flores estalan, se sabes como facelo.
+Boas para o corazón e para facer o cacho. Se me traes unha, dígoche como estouralas.
+=> END
 
 ~ bus_waiter_first_show_hiperico
+bus_waiter: Hipérico! Para o pé? Con isto facíase un tinte vermello que todo o curaba… quen o ha recordar?
 do QuestManager.submit_item("03_bus_waiter_hiperico", "show_hiperico_to_bus_waiter", "hiperico", 1)
-bus_waiter: Hipérico! Para o pé? Quen cho ha de pagar…\nCon isto facíase un tinte vermello que todo o curaba.
-Mágoa que non hai xa quen quede que recorde como…
-Só os vellos máis vellos e as vellas máis vellas,\nquen aínda se lembra daqueloutro mundo…
- => END
+=> END
 
 ~ bus_waiter_second_show_hiperico
-bus_waiter: Cedo volves… Atopaches quen che dea a receita?
-# TODO: Aquí creo que é mellor que a condición non sexa ensinar o hipérico, senón haber tido a conversa previa con mundo
-# Nese caso, creo que habería que quitar o selectable da conversa
+bus_waiter: Descubriches a fórmula? Fregas?
+player: ...
+bus_waiter: Que alivio. E como mancha… Pero sei doutra herba que sabe aliviar. Responde por Luisa, calma os nervios, é dixestiva e fai un sorbete como de limón... É moi aromática. Moi aromática…
 do QuestManager.submit_item("03_bus_waiter_hiperico", "second_show_hiperico_to_bus_waiter", "hiperico", 1)
-player: ...
-bus_waiter: Fregas? En serio?
-player: ...
-bus_waiter: Que alivio. E non che podo pagar… Pero sei dunha herba que sabe aliviar.
-Calma os nervios, é dixestiva e fai un sorbete parecido ao de limón,\nboísimo para o verán. É moi aromática. Moi aromática.
 do FlorilexioManager.unlock_knowledge("herba_luisa", "name")
+do FlorilexioManager.unlock_knowledge("herba_luisa", "uses")
+do QuestManager.start_quest("04_get_herba_luisa_to_mundo")
+=> END
+
+~ bus_waiter_show_dedaleira
+bus_waiter: Só tes que pechar a campá cunha man, o tálamo coa outra e premer… [shake rate=20 level=4]Pum![/shake]
+Os estalos, como o demo, teñen moitos nomes\: croques ou milicroques, estraloques, estalotes, sanxoáns, dixitais ou dedaleiras…
+Hai que lles chama sanxoáns ou abelurias. Pero a abeluria, por aquí, é outra desas herbas polas que preguntas, ben distinta…
+Dourada, espigada, tamén medra por San Xoán. De nome hipérico ou pericón, medra á beira dos camiños, en pradarías ou preto da auga. Dinlle herba das feridas porque é boa para curalas.
+Ben me faría para esta chaga tan fea que me fixo o zapato…
+do FlorilexioManager.unlock_knowledge("dedaleira", "other_names")
+do FlorilexioManager.unlock_knowledge("dedaleira", "base_description")
+do FlorilexioManager.unlock_knowledge("dedaleira", "popping")
+do FlorilexioManager.unlock_knowledge("hiperico", "name")
+do FlorilexioManager.unlock_knowledge("hiperico", "identification")
+do QuestManager.start_quest("03_bus_waiter_hiperico")
+=> END

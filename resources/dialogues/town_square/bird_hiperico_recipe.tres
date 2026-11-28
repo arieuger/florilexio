@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ConversationDefinition" format=3]
+
+[ext_resource type="Resource" path="res://dialogues/scene1/bird.dialogue" id="1"]
+[ext_resource type="Script" path="res://scripts/dialogue/conversation_definition.gd" id="2"]
+
+[resource]
+script = ExtResource("2")
+conversation_id = &"bird_hiperico_recipe"
+dialogue_resource = ExtResource("1")
+start_title = "bird_hiperico_recipe"
+initial_speaker_id = &"bird"

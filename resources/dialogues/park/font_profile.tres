@@ -29,6 +29,7 @@ metadata/_custom_type_script = "uid://b7quctdo3ui46"
 script = ExtResource("1_fodbl")
 conversation = ExtResource("3_d3l8n")
 priority = 90
+repeatable = true
 condition_group = SubResource("Resource_es5d5")
 metadata/_custom_type_script = "uid://bjgo1b0t5uf5o"
 

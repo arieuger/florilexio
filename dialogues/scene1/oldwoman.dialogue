@@ -44,16 +44,9 @@ player: ...
 old_woman: Como que que cacho? [shake rate=20 level=4]O CACHO![/shake] O cacho de San Xoán! A auga roseira!
 E que na túa casa non che aprenderon nada?\nE logo, como vos protexedes de maleficios e urticarias?
 
-Anda, bule e tráeme as herbiñas para facermos o esconxuro.\nDe seguro que aquí no barrio atopas herbaluísa e romeu
-e herba de Santa María. E precisaremos xesta, fento e fiuncho\ne algunha herba que pica e algunha outra que sanda.
+Anda, bule e tráeme as herbiñas para facermos o esconxuro.
 E traerás os estalos, que son da mesma cor da malva,\npero ollo con confundilos\: estoura se o estrullas, se o tragas envelena
 do FlorilexioManager.unlock_knowledge("dedaleira", "name")
-do FlorilexioManager.unlock_knowledge("herba_luisa", "name")
-do FlorilexioManager.unlock_knowledge("romeu", "name")
-do FlorilexioManager.unlock_knowledge("xesta", "name")
-do FlorilexioManager.unlock_knowledge("fento", "name")
-do FlorilexioManager.unlock_knowledge("fiuncho", "name")
-# TODO: Facer herba de santa maría
 do QuestManager.start_quest("01_collect_first_herbs")
 # TODO: Definir cales son as herbas que vai haber que recoller
 dog: Non perdas de vista o reloxo que\ncomo che colla a noite non hai herba que che salve…
@@ -67,16 +60,16 @@ old_woman: Bule, paxarín, que o tempo voa como voa o vento! => END
 old_woman: Bule, paxarín, que o tempo voa como voa o vento! => END
 
 ~ give_water_fountain
-old_woman: Auga das sete fontes… Ou alomenos dunha.\nCando remate o día, deixa as herbas na auga,
-coa lúa e ao orballo, para activar a súa maxia curadora…
-Xa tés algunha?
+old_woman: Auga das sete fontes… Ou alomenos dunha. Cando o día estea a morrer, deixa as herbas a serenar baixo a lúa, para activar a súa maxia curadora…
+do FlorilexioManager.unlock_knowledge("xesta", "name")  # TODO: Aqui non!
+do FlorilexioManager.unlock_knowledge("fento", "name")
 do QuestManager.submit_item("02_get_park_fountain_water", "show_water_to_mundo", "full_bottle_park_fountain", 1)
 => END
 
 ~ bus_waiter_hiperico_showing_herb
-old_woman: Ah! Herba de San Xoán. A que afasta meigas e os demos.\nGrandes poderes contén!
-Mais non é a única. Non, non. Tamén a da Nosa Señora, a\nHerba de Santa María, parecida á margarita  e cheiro de camomila.
-É balsámica e milagreira. Medra nas hortas e os campos e pendura\ndas portas que foron esconxuradas. Búscaa alí onde nunca irías tal día coma hoxe.
+old_woman: Ah! Herba de San Xoán. A que afasta meigas e os demos. Grandes poderes contén!
+Mais non é a única. Non, non. Tamén a da Nosa Señora, a Herba de Santa María, parecida á margarita e cheiro de camomila. Balsámica e milagreira. Búscaa alí onde nunca irías tal día coma hoxe.
+do FlorilexioManager.unlock_knowledge("hiperico", "photosensitivity")
 do FlorilexioManager.unlock_knowledge("santa_maria", "name")
 => END
 
@@ -88,22 +81,34 @@ if not ConversationHistory.has_finished(&"old_woman_bus_waiter_hiperico_showing_
 	=>< bus_waiter_hiperico_showing_herb
 	do ConversationHistory.record_completed_conversation(&"old_woman_bus_waiter_hiperico_showing_herb")
 	player: ...
+old_woman: Ungüento? Pomada? Si… Algo se facía coa herba espantademos que sandaba as chagas nun bater de ás…
 do QuestManager.submit_item("03_bus_waiter_hiperico", "show_hiperico_to_old_woman", "hiperico", 1)
-old_woman: Ungüento? Pomada? Si… Algo facía eu coa herba espantademos…\nPero a untura precisa 40 días para se infusionar e
-tomar a cor que lle corresponde. Non hai tempo!\nMira que pronto é noite e aínda quedan herbas por atopar…
-Dos nervios non son quen de pensar…
-dog: Dos nervios… ou da enchenta
-do QuestManager.start_quest("04_get_herba_luisa_to_mundo")
-old_woman: Por hoxe, unhas fregas cos mellores pétalos hanlle apañar.
 => END
 
 ~ give_herb_and_water
-old_woman: Como arrecendes, paxarín... Tes auga, paxarín?
-do QuestManager.submit_item("04_get_herba_luisa_to_mundo", "give_water_to_mundo", "full_bottle_park_fountain", 1)
-do QuestManager.submit_item("04_get_herba_luisa_to_mundo", "show_herba_luisa_to_mundo", "herba_luisa", 1)
+old_woman: Como arrecendes, paxarín…
+Tes auga, paxarín?
 player: ...
 old_woman: Segredos como os desta herba gárdanse na casa de VouveñoVou.
-Vai anos que xa non vou.\nE Vou non vén.
-Nin vén\nNin vou.
-Pero se ti vas, lévalle malvas. Son as súas favoritas para quitar os medos
-# TODO: Definir misión secundaria
+Vai anos que xa non vou.
+E Vou non vén.
+Nin vén
+Nin vou.
+Pero se ti vas, lévalle malvas. Son as súas favoritas para quitar os medos.
+Se vas, vai co vento lento. Usa o vento lento para chegar a tempo.
+E lévalle tamén fiúnchos recendentes se precisas que che quite o mal de ollo.
+Xa sabes o que din\: «Fiollos, solemne menciña para os ollos». Guíate polo fociño, que ben se ve que o tes fino.
+do QuestManager.submit_item("04_get_herba_luisa_to_mundo", "show_herba_luisa_to_mundo", "herba_luisa", 1)
+if QuestManager.submit_item("04_get_herba_luisa_to_mundo", "give_water_to_mundo", "full_bottle_park_fountain", 1):
+	do InventoryManager.add_item("plastic_bottle", 1)
+	do FlorilexioManager.unlock_knowledge("fiuncho", "name")
+=> END
+
+~ ask_for_water
+old_woman: Auga e herbas, herbas e auga. Xa tes algunha?
+=> END
+
+~ herbaluisa_needs_water
+old_woman: Como arrecendes, paxarín…
+Tes auga, paxarín?
+=> END

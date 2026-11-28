@@ -415,7 +415,7 @@ func _update_panel_buttons() -> void:
 	notebook_button.visible = should_show_buttons
 
 
-func _on_notification_requested(level: NotificationManager.Category, _text: String) -> void:
+func _on_notification_requested(level: NotificationManager.Level, _text: String) -> void:
 	var hud_notification: TextureRect
 	match level:
 		NotificationManager.Level.IMPORTANT:
