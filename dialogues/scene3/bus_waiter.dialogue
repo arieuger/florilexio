@@ -6,6 +6,7 @@ bus_waiter: Se ves polo bus, pasou cedo esta mañá. Cada día vén máis cedo�
 player: ...
 bus_waiter: Herbas máxicas? Esas que ves son estalos. Chámanse así porque as flores estalan, se sabes como facelo.
 Boas para o corazón e para facer o cacho. Se me traes unha, dígoche como estouralas.
+do QuestManager.start_quest("05_bus_waiter_dedaleira")
 => END
 
 ~ bus_waiter_first_show_hiperico
@@ -20,7 +21,6 @@ bus_waiter: Que alivio. E como mancha… Pero sei doutra herba que sabe aliviar.
 do QuestManager.submit_item("03_bus_waiter_hiperico", "second_show_hiperico_to_bus_waiter", "hiperico", 1)
 do FlorilexioManager.unlock_knowledge("herba_luisa", "name")
 do FlorilexioManager.unlock_knowledge("herba_luisa", "uses")
-do QuestManager.start_quest("04_get_herba_luisa_to_mundo")
 => END
 
 ~ bus_waiter_show_dedaleira

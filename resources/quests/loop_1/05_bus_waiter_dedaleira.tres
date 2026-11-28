@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/quest_objective_definition.gd" id="1_objective"]
+[ext_resource type="Script" path="res://scripts/quests/quest_definition.gd" id="2_quest"]
+
+[sub_resource type="Resource" id="get_dedaleira"]
+script = ExtResource("1_objective")
+objective_id = &"get_dedaleira"
+description = "Atopa un estalo preto da parada."
+event_type = 7
+target_type = 1
+target_id = &"dedaleira"
+
+[sub_resource type="Resource" id="learn_to_pop_dedaleira"]
+script = ExtResource("1_objective")
+objective_id = &"learn_to_pop_dedaleira"
+description = "Ensínalle o estalo á persoa da parada para aprender a estouralo."
+event_type = 2
+target_type = 3
+target_id = &"bus_waiter_show_dedaleira"
+
+[resource]
+script = ExtResource("2_quest")
+quest_id = &"05_bus_waiter_dedaleira"
+objectives = Array[ExtResource("1_objective")]([SubResource("get_dedaleira"), SubResource("learn_to_pop_dedaleira")])
+quest_type = 1
+description = "Aprende a estourar un estalo."
