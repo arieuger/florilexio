@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="QuestDefinition" format=3]
+[gd_resource type="Resource" script_class="QuestDefinition" format=3 uid="uid://bp3dlglauctk4"]
 
-[ext_resource type="Script" path="res://scripts/quests/quest_objective_definition.gd" id="1_objective"]
-[ext_resource type="Script" path="res://scripts/quests/quest_definition.gd" id="2_quest"]
+[ext_resource type="Script" uid="uid://ba57xkf53n8fl" path="res://scripts/quests/quest_objective_group_definition.gd" id="1_7cbd7"]
+[ext_resource type="Script" uid="uid://djwof256m8rue" path="res://scripts/quests/quest_objective_definition.gd" id="1_objective"]
+[ext_resource type="Script" uid="uid://wjfua8olxjb5" path="res://scripts/quests/quest_definition.gd" id="2_quest"]
 
 [sub_resource type="Resource" id="get_dedaleira"]
 script = ExtResource("1_objective")

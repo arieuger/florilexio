@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://bjgo1b0t5uf5o" path="res://scripts/dialogue/conversation_entry.gd" id="1_j3wok"]
 [ext_resource type="Script" uid="uid://bxwrsx1p4sj8v" path="res://scripts/dialogue/dialogue_profile.gd" id="2_veb6n"]
 [ext_resource type="Resource" uid="uid://cfcr10g0mbert" path="res://resources/dialogues/town_square/bird_give_clock.tres" id="3_qplim"]
-[ext_resource type="Script" path="res://scripts/dialogue/conditions/quest_status_condition.gd" id="cond_quest_status"]
-[ext_resource type="Script" path="res://scripts/dialogue/conditions/quest_objective_completed_condition.gd" id="cond_quest_objective_completed"]
-[ext_resource type="Script" path="res://scripts/dialogue/conditions/conversation_condition.gd" id="cond_base"]
-[ext_resource type="Script" path="res://scripts/dialogue/conditions/condition_group.gd" id="cond_group"]
+[ext_resource type="Script" uid="uid://cajmaj3yvf36d" path="res://scripts/dialogue/conditions/conversation_condition.gd" id="cond_base"]
+[ext_resource type="Script" uid="uid://b7quctdo3ui46" path="res://scripts/dialogue/conditions/condition_group.gd" id="cond_group"]
+[ext_resource type="Script" path="res://scripts/dialogue/conditions/inventory_has_condition.gd" id="cond_inventory_has"]
+[ext_resource type="Script" uid="uid://d3638l0gkhmh3" path="res://scripts/dialogue/conditions/quest_objective_completed_condition.gd" id="cond_quest_objective_completed"]
+[ext_resource type="Script" uid="uid://gs4v2yogx6lj" path="res://scripts/dialogue/conditions/quest_status_condition.gd" id="cond_quest_status"]
 [ext_resource type="Resource" path="res://resources/dialogues/town_square/bird_hiperico_recipe.tres" id="conv_recipe"]
 
 [sub_resource type="Resource" id="Resource_05lih"]
@@ -23,15 +24,22 @@ script = ExtResource("cond_quest_objective_completed")
 quest_id = &"03_bus_waiter_hiperico"
 objective_id = &"show_hiperico_to_old_woman"
 
+[sub_resource type="Resource" id="have_hiperico"]
+script = ExtResource("cond_inventory_has")
+target_type = 1
+target_id = &"hiperico"
+
 [sub_resource type="Resource" id="group_recipe"]
 script = ExtResource("cond_group")
-conditions = Array[ExtResource("cond_base")]([SubResource("hiperico_active"), SubResource("mundo_hint")])
+conditions = Array[ExtResource("cond_base")]([SubResource("hiperico_active"), SubResource("mundo_hint"), SubResource("have_hiperico")])
 
 [sub_resource type="Resource" id="entry_recipe"]
 script = ExtResource("1_j3wok")
 conversation = ExtResource("conv_recipe")
 priority = 91
 condition_group = SubResource("group_recipe")
+interaction_mode = 1
+selection_text = "[Ensinarlle o hipérico]"
 
 [resource]
 script = ExtResource("2_veb6n")

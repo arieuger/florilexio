@@ -38,6 +38,14 @@ target_id = &"hiperico"
 item_submission_mode = 1
 metadata/_custom_type_script = "uid://djwof256m8rue"
 
+[sub_resource type="Resource" id="bird_recipe"]
+script = ExtResource("2_nyhvl")
+objective_id = &"hear_bird_hiperico_recipe"
+description = "Pregúntalle ao paxariño pola untura."
+event_type = 2
+target_type = 3
+target_id = &"bird_hiperico_recipe"
+
 [sub_resource type="Resource" id="Resource_tdf0l"]
 script = ExtResource("2_nyhvl")
 objective_id = &"second_show_hiperico_to_bus_waiter"
@@ -46,14 +54,6 @@ event_type = 5
 target_type = 1
 target_id = &"hiperico"
 metadata/_custom_type_script = "uid://djwof256m8rue"
-
-[sub_resource type="Resource" id="bird_recipe"]
-script = ExtResource("2_nyhvl")
-objective_id = &"hear_bird_hiperico_recipe"
-description = "Pregúntalle ao paxariño pola untura."
-event_type = 2
-target_type = 3
-target_id = &"bird_hiperico_recipe"
 
 [resource]
 script = ExtResource("3_tdf0l")

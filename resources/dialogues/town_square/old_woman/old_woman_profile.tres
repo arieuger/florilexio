@@ -206,11 +206,6 @@ selection_text = "[Darlle unhas follas de herbaluísa e a auga para que faga unh
 script = ExtResource("7_6wpjk")
 target_id = &"plastic_bottle"
 
-[sub_resource type="Resource" id="no_water"]
-script = ExtResource("7_6wpjk")
-target_id = &"full_bottle_park_fountain"
-expected_has = false
-
 [sub_resource type="Resource" id="group_empty_bottle"]
 script = ExtResource("5_osdha")
 conditions = Array[ExtResource("2_y2sws")]([SubResource("empty_bottle")])
@@ -219,8 +214,13 @@ conditions = Array[ExtResource("2_y2sws")]([SubResource("empty_bottle")])
 script = ExtResource("1_apnri")
 conversation = ExtResource("conv_empty_bottle")
 priority = 11
-condition_group = SubResource("group_empty_bottle")
 repeatable = true
+condition_group = SubResource("group_empty_bottle")
+
+[sub_resource type="Resource" id="no_water"]
+script = ExtResource("7_6wpjk")
+target_id = &"full_bottle_park_fountain"
+expected_has = false
 
 [sub_resource type="Resource" id="group_infusion_needs_water"]
 script = ExtResource("5_osdha")
@@ -230,10 +230,10 @@ conditions = Array[ExtResource("2_y2sws")]([SubResource("Resource_d5lm6"), SubRe
 script = ExtResource("1_apnri")
 conversation = ExtResource("conv_infusion_needs_water")
 priority = 95
+repeatable = true
 condition_group = SubResource("group_infusion_needs_water")
 interaction_mode = 1
 selection_text = "[Falarlle da herbaluísa]"
-repeatable = true
 
 [resource]
 script = ExtResource("2_jdbio")

@@ -48,11 +48,6 @@ conversation = ExtResource("7_dsu67")
 priority = 91
 condition_group = SubResource("Resource_qw8yh")
 
-[sub_resource type="Resource" id="have_hiperico"]
-script = ExtResource("cond_inventory_has")
-target_type = 1
-target_id = &"hiperico"
-
 [sub_resource type="Resource" id="Resource_ruclr"]
 script = ExtResource("8_a5epu")
 quest_id = &"03_bus_waiter_hiperico"
@@ -63,6 +58,11 @@ metadata/_custom_type_script = "uid://d3638l0gkhmh3"
 script = ExtResource("6_7vdgf")
 quest_id = &"03_bus_waiter_hiperico"
 metadata/_custom_type_script = "uid://gs4v2yogx6lj"
+
+[sub_resource type="Resource" id="have_hiperico"]
+script = ExtResource("cond_inventory_has")
+target_type = 1
+target_id = &"hiperico"
 
 [sub_resource type="Resource" id="Resource_hprs0"]
 script = ExtResource("3_54cdn")
