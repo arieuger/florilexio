@@ -44,26 +44,10 @@ show_progress_indicator = false
 [node name="Balloon" type="Control" parent="." unique_id=574328850]
 unique_name_in_owner = true
 layout_mode = 3
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 0
+mouse_filter = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="Balloon" unique_id=97330209]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -29.0
-offset_top = -32.0
-offset_right = 29.0
-grow_horizontal = 2
-grow_vertical = 0
 
 [node name="PanelContainer" type="PanelContainer" parent="Balloon/MarginContainer" unique_id=371508601]
 clip_children = 2
@@ -109,7 +93,7 @@ theme_override_font_sizes/bold_italics_font_size = 5
 theme_override_font_sizes/italics_font_size = 5
 theme_override_font_sizes/mono_font_size = 5
 text = "Dialogue..."
-autowrap_mode = 0
+autowrap_mode = 3
 
 [node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1603265420 node_paths=PackedStringArray("response_template")]
 unique_name_in_owner = true
@@ -133,6 +117,7 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_response_button")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_response_button")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_response_button")
 text = "Response Example"
+autowrap_mode = 3
 
 [node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=790190945]
 visible = false

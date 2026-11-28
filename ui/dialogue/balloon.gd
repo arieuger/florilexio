@@ -26,6 +26,8 @@ signal external_option_selected(index: int)
 @export var show_dialogue_label := true
 @export var show_progress_indicator := true
 @export var auto_hide_dialogue_label_when_empty := true
+@export_range(0, 32, 1) var screen_margin := 6.0
+@export_range(56, 320, 1) var max_balloon_width := 144.0
 
 ## A sound player for voice lines (if they exist).
 @onready var audio_stream_player: AudioStreamPlayer = get_node_or_null("%AudioStreamPlayer") as AudioStreamPlayer
@@ -77,6 +79,7 @@ var mutation_cooldown: Timer = Timer.new()
 
 ## The base balloon anchor
 @onready var balloon: Control = get_node_or_null("%Balloon") as Control
+@onready var balloon_layout: MarginContainer = $Balloon/MarginContainer
 
 ## The label showing the name of the currently speaking character
 @onready var character_label: RichTextLabel = get_node_or_null("%CharacterLabel") as RichTextLabel
@@ -102,6 +105,8 @@ func _ready() -> void:
 	if is_instance_valid(dialogue_label):
 		dialogue_label.spoke.connect(_on_dialogue_label_spoke)
 
+	get_viewport().size_changed.connect(_layout_balloon)
+
 	mutation_cooldown.timeout.connect(_on_mutation_cooldown_timeout)
 	add_child(mutation_cooldown)
 
@@ -121,7 +126,7 @@ func _process(_delta: float) -> void:
 			and not dialogue_line.has_tag("voice") \
 			and has_next_line
 
-	if _follows_world_position:
+	if balloon.visible:
 		_update_balloon_position()
 
 
@@ -187,6 +192,7 @@ func apply_dialogue_line() -> void:
 		dialogue_label.hide()
 		if show_dialogue_label and (not dialogue_line.text.is_empty() or not auto_hide_dialogue_label_when_empty):
 			dialogue_label.dialogue_line = dialogue_line
+			dialogue_label.visible_characters = 0
 
 	if is_instance_valid(responses_menu):
 		responses_menu.hide()
@@ -198,15 +204,15 @@ func apply_dialogue_line() -> void:
 	if not dialogue_line.next_id.is_empty():
 		has_next_line = await _has_next_line_for_current_balloon(dialogue_line.next_id)
 
-	# Show our balloon
-	if is_instance_valid(balloon):
-		if _follows_world_position:
-			_update_balloon_position()
-		balloon.show()
-	will_hide_balloon = false
-
 	if is_instance_valid(dialogue_label) and show_dialogue_label and (not dialogue_line.text.is_empty() or not auto_hide_dialogue_label_when_empty):
 		dialogue_label.show()
+
+	_layout_balloon()
+	# Let containers apply the new width and wrapped height before typing.
+	await get_tree().process_frame
+	_update_balloon_position()
+	balloon.show()
+	will_hide_balloon = false
 
 	if is_instance_valid(dialogue_label) and show_dialogue_label and not dialogue_line.text.is_empty():
 		dialogue_label.type_out()
@@ -257,6 +263,7 @@ func choose_player_option(options: PackedStringArray) -> int:
 	
 	_preallocate_responses_menu()
 
+	_layout_balloon()
 	if is_instance_valid(balloon):
 		balloon.show()
 
@@ -304,26 +311,6 @@ func set_world_presentation() -> void:
 	_follows_world_position = true
 	show_progress_indicator = true
 
-	if not is_instance_valid(balloon):
-		return
-
-	balloon.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	balloon.offset_left = 0.0
-	balloon.offset_top = 0.0
-	balloon.offset_right = 0.0
-	balloon.offset_bottom = 0.0
-
-	var margin_container := balloon.get_node_or_null(
-		"MarginContainer"
-	) as MarginContainer
-
-	if is_instance_valid(margin_container):
-		margin_container.set_anchors_preset(Control.PRESET_TOP_LEFT)
-		margin_container.offset_left = 0.0
-		margin_container.offset_top = 0.0
-		margin_container.offset_right = 48.0
-		margin_container.offset_bottom = 62.0
-
 	if is_instance_valid(progress):
 		var progress_container := progress.get_parent() as Control
 		if is_instance_valid(progress_container):
@@ -333,29 +320,6 @@ func set_world_presentation() -> void:
 func set_player_presentation() -> void:
 	_follows_world_position = false
 	show_progress_indicator = false
-
-	if not is_instance_valid(balloon):
-		return
-
-	if is_instance_valid(balloon):
-		balloon.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-		balloon.offset_left = 0.0
-		balloon.offset_top = 0.0
-		balloon.offset_right = 0.0
-		balloon.offset_bottom = 0.0
-
-	var margin_container := balloon.get_node_or_null(
-		"MarginContainer"
-	) as MarginContainer
-
-	if is_instance_valid(margin_container):
-		margin_container.set_anchors_preset(
-			Control.PRESET_CENTER_BOTTOM
-		)
-		margin_container.offset_left = -29.0
-		margin_container.offset_top = -32.0
-		margin_container.offset_right = 29.0
-		margin_container.offset_bottom = 0.0
 
 	if is_instance_valid(progress):
 		var progress_container := progress.get_parent() as Control
@@ -464,13 +428,43 @@ func set_balloon_world_position(world_position: Vector2) -> void:
 	_follows_world_position = true
 	_update_balloon_position()
 
+func _layout_balloon() -> void:
+	var response_buttons: Array[Button] = []
+	for child in responses_menu.get_children():
+		if child is Button and child.visible:
+			response_buttons.append(child)
+
+	# Measure the full text before wrapping or revealing any characters.
+	dialogue_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	for button in response_buttons:
+		button.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var natural_width := panel_container.get_minimum_size().x
+	dialogue_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for button in response_buttons:
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+	var bounds := get_viewport().get_visible_rect().grow(-screen_margin)
+	var width_limit := minf(max_balloon_width, bounds.size.x)
+	if _follows_world_position:
+		var anchor := get_viewport().get_canvas_transform() * _balloon_world_position
+		var space_to_right := bounds.end.x - maxf(bounds.position.x, anchor.x)
+		# Shift very narrow balloons inward instead of leaving only room for a few letters.
+		width_limit = minf(width_limit, maxf(56.0, space_to_right))
+	panel_container.custom_minimum_size.x = maxf(1.0, floorf(minf(natural_width, width_limit)))
+	balloon_layout.reset_size()
+	_update_balloon_position()
+
 func _update_balloon_position() -> void:
-	if not is_instance_valid(balloon):
+	if not is_node_ready():
 		return
-	var screen_position := get_viewport().get_canvas_transform() * _balloon_world_position
-	var margin_container := balloon.get_node_or_null("MarginContainer") as MarginContainer
-	if is_instance_valid(margin_container):
-		margin_container.position = screen_position
+	var bounds := get_viewport().get_visible_rect().grow(-screen_margin)
+	var box_size := panel_container.size
+	var position := Vector2(bounds.get_center().x - box_size.x / 2.0, bounds.end.y - box_size.y)
+	if _follows_world_position:
+		position = get_viewport().get_canvas_transform() * _balloon_world_position
+	balloon_layout.position = position.clamp(
+		bounds.position, (bounds.end - box_size).max(bounds.position)
+	).round()
 
 func set_balloon_color(color: Color) -> void:
 	if not is_instance_valid(panel_container):
