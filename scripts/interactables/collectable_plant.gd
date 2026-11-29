@@ -38,6 +38,7 @@ class_name CollectablePlant
 
 var _hover_tween: Tween
 var _is_interacting := false
+var _is_hovered := false
 var _collection_id: StringName
 
 
@@ -65,18 +66,28 @@ func _notification(what: int) -> void:
 
 
 func _on_mouse_entered() -> void:
-	if not _can_interact():
-		return
-
-	SoundManager.play_simple_sound('Actions/Hover')
+	_is_hovered = true
+	if _can_interact():
+		SoundManager.play_simple_sound('Actions/Hover')
 	
-	_fade_hover_to(hover_color.a)
-	_set_name_label_visible(true)
+	_refresh_hover()
 
 
 func _on_mouse_exited() -> void:
-	_fade_hover_to(0.0)
-	_set_name_label_visible(false)
+	_is_hovered = false
+	_refresh_hover()
+
+func _refresh_hover() -> void:
+	if not _is_hovered or _is_interacting or _is_collected():
+		_fade_hover_to(0.0)
+		_set_name_label_visible(false)
+		return
+
+	var recognized := _meets_collection_requirements()
+	var tint := hover_color if recognized else Color(0.5, 0.5, 0.5, 0.75)
+	hover_sprite.modulate = Color(tint.r, tint.g, tint.b, hover_sprite.modulate.a)
+	_set_name_label_visible(true, recognized)
+	_fade_hover_to(hover_color.a if recognized else 0.75)
 
 
 func _on_input_event(viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
@@ -283,7 +294,8 @@ func _fade_hover_to(target_alpha: float) -> void:
 	_hover_tween.tween_property(hover_sprite, "modulate:a", target_alpha, hover_fade_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
-func _set_name_label_visible(should_show: bool) -> void:
+func _set_name_label_visible(should_show: bool, recognized := true) -> void:
+	name_label.text = _get_localized_plant_display_name() if recognized else "???"
 	name_label.visible = should_show and not get_plant_display_name().is_empty()
 
 
@@ -337,10 +349,9 @@ func _on_knowledge_changed(changed_plant_id: StringName) -> void:
 
 
 func _refresh_collection_availability() -> void:
-	click_area.input_pickable = _can_start_collection()
+	click_area.input_pickable = not _is_collected()
 
-	if click_area.input_pickable:
-		return
+	if not click_area.input_pickable:
+		_is_hovered = false
 
-	_fade_hover_to(0.0)
-	_set_name_label_visible(false)
+	_refresh_hover()
