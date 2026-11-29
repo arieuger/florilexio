@@ -1,16 +1,16 @@
 ~ first_meeting
-old_woman: Que fas tan cedo na rúa, paxarín?\nNon tes medo de te perder?
-Andas buscando algo no que botar o día\nata que chegue a hora das lumeiradas?
-Como me prestaría agora unha cuncquiña do\nbebedizo ese que quita do corpo terrores e arrepíos.
-A receita era sinxela…\nUnhas follas de flor de malva a infusionar…
+old_woman: Que fas tan cedo na rúa, paxarín? Non tes medo de te perder?
+Andas buscando algo no que botar o día ata que chegue a hora das lumeiradas?
+Como me prestaría agora unha cuncquiña do bebedizo ese que quita do corpo terrores e arrepíos.
+A receita era sinxela… Unhas follas de flor de malva a infusionar…
 
 player: ...
 
-old_woman: Eu? Eu xa non podo ir collelas. Unha é tan vella, tan vella\nque xa todo a asusta. Lume! Auga! Cóbregas! Cadelas!
-Disque as malvas medran nas beiras dos camiños.\nTamén no camposanto.\nSegue a ruta cara o parque, a ver que atopas…
+old_woman: Eu? Eu xa non podo ir collelas. Unha é tan vella, tan vella que xa todo a asusta. Lume! Auga! Cóbregas! Cadelas!
+Disque as malvas medran nas beiras dos camiños. Tamén no camposanto. Segue a ruta cara o parque, a ver que atopas…
 
-dog: A infusionar di… Licor de flores é o que\nbebe a vella desde que o mundo é mundo.
-Anda, non lle fagas caso e achégate,\nque eu son máis de parolar que de trabar.
+dog: A infusionar di… Licor de flores é o que bebe a vella desde que o mundo é mundo.
+Anda, non lle fagas caso e achégate, que eu son máis de parolar que de trabar.
 Así é como poderás recoñecelas…
 [shake rate=10 level=2]bssbssbss….[/shake]
 do FlorilexioManager.unlock_knowledge("malva", "name")
@@ -22,8 +22,8 @@ do FlorilexioManager.unlock_knowledge("malva", "locations")
 # do FlorilexioManager.unlock_knowledge("malva", "visual_reference") 
 # do FlorilexioManager.unlock_knowledge("malva", "reference_proverb_1")
 # do FlorilexioManager.unlock_knowledge("malva", "test_marginalia")
-Para apañar as malvas, preme na barra\ncando vexas que o talo cambia\nde cor para poder tronzalo.
-Pero ollo que non che veña enriba a noite\nou perderás de saltar as fogueiras\ne esconxurar as meigas!
+Para apañar as malvas, preme na barra cando vexas que o talo cambia de cor para poder tronzalo.
+Pero ollo que non che veña enriba a noite ou perderás de saltar as fogueiras e esconxurar as meigas!
 
 # TODO: acknowledged_magic_plants igual deixa de sernos útil
 do QuestManager.start_quest("00_old_woman_tutorial")
@@ -35,22 +35,22 @@ old_woman: Recordatorio da vella mentres non entregas a malva => END
 
 ~ tutorial_quest_delivery
 old_woman: Traes as malvas? Xa se sabe que “cun horto e un malvar, hai menciñas para un fogar”
-Mmm… Que arrecendo. Parece que ata refresca… Queres un pouco?\nEste groliño recordoume que necesito as herbas para facer o cacho…
+Mmm… Que arrecendo. Parece que ata refresca… Queres un pouco? Este groliño recordoume que necesito as herbas para facer o cacho…
 
 do QuestManager.submit_item("00_old_woman_tutorial", "tutorial_deliver_malva", "malva", 1)
 
 player: ...
 
 old_woman: Como que que cacho? [shake rate=20 level=4]O CACHO![/shake] O cacho de San Xoán! A auga roseira!
-E que na túa casa non che aprenderon nada?\nE logo, como vos protexedes de maleficios e urticarias?
+E que na túa casa non che aprenderon nada? E logo, como vos protexedes de maleficios e urticarias?
 
 Anda, bule e tráeme as herbiñas para facermos o esconxuro.
-E traerás os estalos, que son da mesma cor da malva,\npero ollo con confundilos\: estoura se o estrullas, se o tragas envelena
+E traerás os estalos, que son da mesma cor da malva, pero ollo con confundilos\: estoura se o estrullas, se o tragas envelena
 do FlorilexioManager.unlock_knowledge("dedaleira", "name")
 do QuestManager.start_quest("01_collect_first_herbs")
 # TODO: Definir cales son as herbas que vai haber que recoller
-dog: Non perdas de vista o reloxo que\ncomo che colla a noite non hai herba que che salve…
-Mira, alguén deixou aquí, a pé de min, esta botella de plástico.\nLévaa, igual che pode servir para algo...
+dog: Non perdas de vista o reloxo que como che colla a noite non hai herba que che salve…
+Mira, alguén deixou aquí, a pé de min, esta botella de plástico. Lévaa, igual che pode servir para algo...
 do InventoryManager.add_item("plastic_bottle", 1)
 do QuestManager.start_quest("02_get_park_fountain_water")
 old_woman: Bule, paxarín, que o tempo voa como voa o vento! => END

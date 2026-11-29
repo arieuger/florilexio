@@ -215,7 +215,7 @@ func apply_line_speaker(balloon: Node, character: String) -> bool:
 		return false
 
 	if balloon.has_method("set_balloon_world_position"):
-		balloon.set_balloon_world_position(speaker.global_position)
+		balloon.set_balloon_world_position(speaker.global_position, speaker.balloon_side)
 
 	if balloon.has_method("set_balloon_color"):
 		balloon.set_balloon_color(speaker.balloon_color)
@@ -255,14 +255,21 @@ func _prepare_initial_speaker_balloon(balloon: Node, speaker_id: StringName) -> 
 		return
 
 	SoundManager.set_global_parameter("VoiceType", speaker.voice_type)
-	await _prepare_world_balloon(balloon, speaker.global_position, speaker.balloon_color)
+	await _prepare_world_balloon(
+		balloon, speaker.global_position, speaker.balloon_color, speaker.balloon_side
+	)
 
 
-func _prepare_world_balloon(balloon: Node, world_position: Vector2, balloon_color: Color) -> void:
+func _prepare_world_balloon(
+	balloon: Node,
+	world_position: Vector2,
+	balloon_color: Color,
+	balloon_side := DialogueSpeaker.BalloonSide.AUTO
+) -> void:
 	if is_instance_valid(balloon) and "visible" in balloon:
 		balloon.visible = false
 	if is_instance_valid(balloon) and balloon.has_method("set_balloon_world_position"):
-		balloon.set_balloon_world_position(world_position)
+		balloon.set_balloon_world_position(world_position, balloon_side)
 
 	await get_tree().process_frame
 
@@ -276,7 +283,7 @@ func _prepare_world_balloon(balloon: Node, world_position: Vector2, balloon_colo
 		balloon.set_balloon_color(balloon_color)
 
 	if balloon.has_method("set_balloon_world_position"):
-		balloon.set_balloon_world_position(world_position)
+		balloon.set_balloon_world_position(world_position, balloon_side)
 
 	if "visible" in balloon:
 		balloon.visible = true

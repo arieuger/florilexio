@@ -203,7 +203,7 @@ dialogue_profile = ExtResource("5_k3sex")
 hover_color = Color(0.57361525, 0.9740457, 0.99999994, 0.7490196)
 
 [node name="BalloonConfig" parent="YSortables/Font/NPC" index="0" unique_id=1949997476]
-position = Vector2(-22, -29)
+position = Vector2(0, -10)
 speaker_id = &"font"
 balloon_color = Color(0.5715888, 0.8701616, 0.96494645, 1)
 voice_type = 4.0
@@ -335,7 +335,7 @@ shape = SubResource("RectangleShape2D_weyec")
 dialogue_profile = ExtResource("12_k3sex")
 
 [node name="BalloonConfig" parent="YSortables/TerracePoster/NPC" index="0" unique_id=1949997476]
-position = Vector2(-52, -27)
+position = Vector2(-2, -13)
 speaker_id = &"terrace_poster"
 balloon_color = Color(0.97172743, 0.79225945, 0.7483885, 1)
 
@@ -370,7 +370,7 @@ collection_id = &"hiperico1"
 post_collection_conversation = ExtResource("17_wmh8e")
 
 [node name="DialogueSpeaker" type="Marker2D" parent="YSortables/Hiperico" unique_id=1104115569]
-position = Vector2(11, -16)
+position = Vector2(0, -12)
 script = ExtResource("25_jc6it")
 speaker_id = &"hiperico"
 balloon_color = Color(0.9434667, 0.94595677, 0.69145143, 1)
@@ -408,7 +408,7 @@ conversation = ExtResource("31_52hl2")
 metadata/_edit_group_ = true
 
 [node name="Marker2D" type="Marker2D" parent="YSortables/Wind" unique_id=1453647555]
-position = Vector2(-56, -16)
+position = Vector2(0, 0)
 script = ExtResource("25_jc6it")
 speaker_id = &"wind"
 balloon_color = Color(0.7607843, 0.7607843, 0.7607843, 0.79607844)

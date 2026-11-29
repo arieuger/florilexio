@@ -5,6 +5,22 @@
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="3_14lqd"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="5_0708b"]
 [ext_resource type="Texture2D" uid="uid://clpb3gc37jsy8" path="res://assets/sprites/ui/ui_down_arrow.png" id="6_m63ww"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/balloon_arrow.png" id="7_arrow"]
+
+[sub_resource type="Shader" id="Shader_arrow_tint"]
+code = "shader_type canvas_item;
+varying vec4 tint;
+
+void vertex() {
+	tint = COLOR;
+}
+
+void fragment() {
+	COLOR = vec4(tint.rgb, tint.a * texture(TEXTURE, UV).a);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_arrow_tint"]
+shader = SubResource("Shader_arrow_tint")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vu6ov"]
 texture = ExtResource("2_tufgs")
@@ -137,6 +153,15 @@ autoplay = &"progress"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=159187855]
 unique_name_in_owner = true
+
+[node name="Arrow" type="TextureRect" parent="Balloon"]
+visible = false
+texture_filter = 1
+material = SubResource("ShaderMaterial_arrow_tint")
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+texture = ExtResource("7_arrow")
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="response_selected" from="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

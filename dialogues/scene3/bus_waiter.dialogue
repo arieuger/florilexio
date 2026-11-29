@@ -1,5 +1,5 @@
 ~ fallback_before_mission
-bus_waiter: Se ves polo bus, pasou cedo esta mañá.\nCada día vén máis cedo… cando vén. => END
+bus_waiter: Se ves polo bus, pasou cedo esta mañá. Cada día vén máis cedo… cando vén. => END
 
 ~ intro_bus_waiter
 bus_waiter: Se ves polo bus, pasou cedo esta mañá. Cada día vén máis cedo…

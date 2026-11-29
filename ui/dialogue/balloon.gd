@@ -3,6 +3,9 @@ extends CanvasLayer
 
 signal external_option_selected(index: int)
 
+const ARROW_TIP_INSET := 5.0
+const MIN_BALLOON_WIDTH := 56.0
+
 ## The dialogue resource
 @export var dialogue_resource: DialogueResource
 
@@ -53,7 +56,10 @@ var locals: Dictionary = {}
 var _locale: String = TranslationServer.get_locale()
 
 var _balloon_world_position: Vector2
+var _balloon_side := DialogueSpeaker.BalloonSide.AUTO
 var _follows_world_position := false
+var _extends_left := false
+var _has_chosen_direction := false
 
 var _letter_count := 0
 
@@ -80,6 +86,7 @@ var mutation_cooldown: Timer = Timer.new()
 ## The base balloon anchor
 @onready var balloon: Control = get_node_or_null("%Balloon") as Control
 @onready var balloon_layout: MarginContainer = $Balloon/MarginContainer
+@onready var balloon_arrow: TextureRect = $Balloon/Arrow
 
 ## The label showing the name of the currently speaking character
 @onready var character_label: RichTextLabel = get_node_or_null("%CharacterLabel") as RichTextLabel
@@ -175,7 +182,10 @@ func apply_dialogue_line() -> void:
 			self,
 			dialogue_line.character
 		)
-	_current_speaker_id = DialogueBalloonCoordinator.active_speaker_id
+	var speaker_id := DialogueBalloonCoordinator.active_speaker_id
+	if speaker_id != _current_speaker_id:
+		_has_chosen_direction = false
+		_current_speaker_id = speaker_id
 	
 	if is_instance_valid(progress):
 		progress.hide()
@@ -423,8 +433,11 @@ func _focus_first_response() -> void:
 	if items.size() > 0:
 		items[0].grab_focus()
 
-func set_balloon_world_position(world_position: Vector2) -> void:
+func set_balloon_world_position(
+	world_position: Vector2, side := DialogueSpeaker.BalloonSide.AUTO
+) -> void:
 	_balloon_world_position = world_position
+	_balloon_side = side
 	_follows_world_position = true
 	_update_balloon_position()
 
@@ -446,10 +459,20 @@ func _layout_balloon() -> void:
 	var bounds := get_viewport().get_visible_rect().grow(-screen_margin)
 	var width_limit := minf(max_balloon_width, bounds.size.x)
 	if _follows_world_position:
-		var anchor := get_viewport().get_canvas_transform() * _balloon_world_position
-		var space_to_right := bounds.end.x - maxf(bounds.position.x, anchor.x)
-		# Shift very narrow balloons inward instead of leaving only room for a few letters.
-		width_limit = minf(width_limit, maxf(56.0, space_to_right))
+		var anchor := (get_viewport().get_canvas_transform() * _balloon_world_position).round()
+		var space_to_right := bounds.end.x - anchor.x + ARROW_TIP_INSET
+		var space_to_left := anchor.x - bounds.position.x + ARROW_TIP_INSET + 1.0
+		if not _has_chosen_direction:
+			if _balloon_side == DialogueSpeaker.BalloonSide.AUTO:
+				var desired_width := minf(natural_width, width_limit)
+				_extends_left = desired_width > space_to_right and space_to_left > space_to_right
+			else:
+				_extends_left = _balloon_side == DialogueSpeaker.BalloonSide.LEFT
+			_has_chosen_direction = true
+		var side_width := space_to_left if _extends_left else space_to_right
+		if _balloon_side != DialogueSpeaker.BalloonSide.AUTO:
+			side_width = maxf(side_width, MIN_BALLOON_WIDTH)
+		width_limit = minf(width_limit, side_width)
 	panel_container.custom_minimum_size.x = maxf(1.0, floorf(minf(natural_width, width_limit)))
 	balloon_layout.reset_size()
 	_update_balloon_position()
@@ -460,15 +483,27 @@ func _update_balloon_position() -> void:
 	var bounds := get_viewport().get_visible_rect().grow(-screen_margin)
 	var box_size := panel_container.size
 	var position := Vector2(bounds.get_center().x - box_size.x / 2.0, bounds.end.y - box_size.y)
+	var extent := box_size
+	balloon_arrow.visible = _follows_world_position
 	if _follows_world_position:
-		position = get_viewport().get_canvas_transform() * _balloon_world_position
+		var tip_x := box_size.x - ARROW_TIP_INSET - 1.0 if _extends_left else ARROW_TIP_INSET
+		var tip_offset := Vector2(tip_x, box_size.y + balloon_arrow.size.y - 1.0)
+		position = (get_viewport().get_canvas_transform() * _balloon_world_position).round() - tip_offset
+		extent.y += balloon_arrow.size.y
+		balloon_arrow.flip_h = _extends_left
 	balloon_layout.position = position.clamp(
-		bounds.position, (bounds.end - box_size).max(bounds.position)
+		bounds.position, (bounds.end - extent).max(bounds.position)
 	).round()
+	if _follows_world_position:
+		var arrow_x := ARROW_TIP_INSET - balloon_arrow.size.x + 1.0
+		if _extends_left:
+			arrow_x = box_size.x - ARROW_TIP_INSET - 1.0
+		balloon_arrow.position = balloon_layout.position + Vector2(arrow_x, box_size.y)
 
 func set_balloon_color(color: Color) -> void:
 	if not is_instance_valid(panel_container):
 		return
+	balloon_arrow.self_modulate = color
 	var stylebox := panel_container.get_theme_stylebox("panel")
 	if stylebox is StyleBoxTexture:
 		var unique_stylebox := stylebox.duplicate()

@@ -1,7 +1,8 @@
 ~ start
 terrace_poster: [b]Herbaluísa:[/b] Herba aromática. Cheira a limón
 [b]Romeu\:[/b] Herba aromática. Matos leñosos e follas moi ramificadas
-Follas pequenas, lineais, abondosas, de cor verde escura\nFloriñas violeta pálido
+Follas pequenas, lineais, abondosas, de cor verde escura
+	Floriñas violeta pálido
 do FlorilexioManager.unlock_knowledge("herba_luisa", "name")
 do FlorilexioManager.unlock_knowledge("herba_luisa", "base_description")
 do FlorilexioManager.unlock_knowledge("herba_luisa", "locations")

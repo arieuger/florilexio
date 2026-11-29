@@ -5,7 +5,7 @@ bird: Non teño auga nin viño, só este conselliño\:
 
 ~ bird_clock_advice
 bird: O tempo todo o trae e todo o leva.\nNunca ten présa, pero sempre chega.
-Non quites ollos ao reloxo e trae as herbas\nantes da noite pecha.
+Non quites ollos ao reloxo e trae as herbas antes da noite pecha.
 if not InventoryManager.has_item("wristwatch", 1):
 	do InventoryManager.add_item("wristwatch", 1)
 => END

@@ -258,7 +258,7 @@ dialogue_profile = ExtResource("11_qnyp0")
 hover_color = Color(0.98475677, 0.7974169, 0.81632286, 0.7490196)
 
 [node name="BalloonConfig" parent="YSortables/Marquee/BusWaiter/NPC" index="0" unique_id=1949997476]
-position = Vector2(-28, -35)
+position = Vector2(0, -13)
 speaker_id = &"bus_waiter"
 balloon_color = Color(0.81773794, 0.58109194, 0.54257977, 1)
 
@@ -405,9 +405,9 @@ offset = Vector2(-43, -37)
 
 [node name="Dedaleira" parent="YSortables" unique_id=1542834651 instance=ExtResource("22_qpub8")]
 position = Vector2(100, 143)
-collection_id = &"dedaleira1"
 override_collection_requirements = true
 collection_requirements_override = Array[StringName]([&"name"])
+collection_id = &"dedaleira1"
 collection_miss_time_cost_blocks = 0.0
 
 [node name="LightCable" type="Sprite2D" parent="." unique_id=1331177286]

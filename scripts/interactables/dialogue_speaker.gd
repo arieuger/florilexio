@@ -1,9 +1,14 @@
 class_name DialogueSpeaker
 extends Marker2D
+## Marks the bottom tip of the speaker's dialogue balloon arrow.
+
+enum BalloonSide { AUTO, LEFT, RIGHT }
 
 @export var speaker_id: StringName
 @export var balloon_color: Color = Color.WHITE
 @export var voice_type: float
+## Side of the marker toward which the balloon extends.
+@export var balloon_side := BalloonSide.AUTO
 
 
 func _ready() -> void:
