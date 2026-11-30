@@ -551,7 +551,6 @@ polygon = PackedVector2Array(0, 0, 6, 0, 6, 1, 64, 1, 64, 0.18919182, 90, 0, 90,
 [node name="SantaMaria" parent="YSortables" unique_id=2033314127 instance=ExtResource("santa_maria_plant")]
 position = Vector2(297, 106)
 collection_id = &"santa_maria1"
-collection_info_title = "santa_maria_collected"
 
 [node name="SchoolBoard" parent="YSortables" unique_id=122154945 instance=ExtResource("5_4c57u")]
 position = Vector2(194, 117)

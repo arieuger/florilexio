@@ -102,9 +102,9 @@ Se vas, vai co vento lento. Usa o vento lento para chegar a tempo.
 E lévalle tamén fiúnchos recendentes se precisas que che quite o mal de ollo.
 Xa sabes o que din\: «Fiollos, solemne menciña para os ollos». Guíate polo fociño, que ben se ve que o tes fino.
 do QuestManager.submit_item("04_get_herba_luisa_to_mundo", "show_herba_luisa_to_mundo", "herba_luisa", 1)
-if QuestManager.submit_item("04_get_herba_luisa_to_mundo", "give_water_to_mundo", "full_bottle_park_fountain", 1):
-	do InventoryManager.add_item("plastic_bottle", 1)
-	do FlorilexioManager.unlock_knowledge("fiuncho", "name")
+do QuestManager.submit_item("04_get_herba_luisa_to_mundo", "give_water_to_mundo", "full_bottle_park_fountain", 1)
+do InventoryManager.add_item("plastic_bottle", 1)
+do FlorilexioManager.unlock_knowledge("fiuncho", "name")
 => END
 
 ~ ask_for_water
