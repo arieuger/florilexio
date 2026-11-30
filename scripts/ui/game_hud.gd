@@ -27,6 +27,7 @@ const TIME_LABEL_WARNING_COLOR := Color(0.85, 0.08, 0.06, 1)
 @onready var inventory_panel: Control = $InventoryPanel
 @onready var notebook_panel: Control = %NotebookPanel
 @onready var high_notification: TextureRect = %HighNotification
+@onready var secondary_notification: TextureRect = %SecondaryNotification
 
 var _time_shake_tween: Tween
 var _time_blink_tween: Tween
@@ -39,7 +40,8 @@ var _final_mortal_overlay_tween: Tween
 var _movement_enabled_before_notebook := true
 
 var notification_y: float
-var _notification_pulse: Tween
+var _notification_tween: Tween
+var _visible_notification: TextureRect
 
 func _ready() -> void:
 	_time_label_base_position = time_label.position
@@ -60,7 +62,6 @@ func _ready() -> void:
 		notebook_panel.connect(&"close_requested", _hide_notebook)
 
 	notification_y = high_notification.position.y
-	NotificationManager.notification_requested.connect(_on_notification_requested)
 	NotificationManager.pending_updates_changed.connect(_refresh_notification_visibility)
 
 	_update_panel_buttons()
@@ -415,31 +416,27 @@ func _update_panel_buttons() -> void:
 	notebook_button.visible = should_show_buttons
 
 
-func _on_notification_requested(level: NotificationManager.Level, _text: String) -> void:
-	var hud_notification: TextureRect
-	match level:
-		NotificationManager.Level.IMPORTANT:
-			hud_notification = high_notification
-		NotificationManager.Level.SECONDARY:
-			hud_notification = high_notification # TODO: Yellow not
-		
-	if _notification_pulse:
-		_notification_pulse.kill()
-
-	var pop_tween: Tween = UITweens.pop_tween(hud_notification, notification_y)
-	pop_tween.tween_callback(_start_notification_pulse.bind(hud_notification))
-
-
 func _start_notification_pulse(hud_notification: TextureRect) -> void:
-	_notification_pulse = UITweens.pulse_tween(hud_notification, 0.7, 0.85, 1.2)
+	_notification_tween = UITweens.pulse_tween(hud_notification, 0.7, 0.85, 1.2)
 
 
 func _refresh_notification_visibility() -> void:
-	var should_show := NotificationManager.has_any_pending()
-	if not should_show:
-		if _notification_pulse:
-			_notification_pulse.kill()
-		_notification_pulse = null
-	
-	high_notification.visible = should_show
-	# TODO: Yellow not
+	var hud_notification: TextureRect
+	if NotificationManager.has_important_pending():
+		hud_notification = high_notification
+	elif NotificationManager.has_any_pending():
+		hud_notification = secondary_notification
+
+	if hud_notification == _visible_notification:
+		return
+
+	if _notification_tween:
+		_notification_tween.kill()
+		_notification_tween = null
+	if _visible_notification:
+		_visible_notification.hide()
+	_visible_notification = hud_notification
+
+	if hud_notification:
+		_notification_tween = UITweens.pop_tween(hud_notification, notification_y)
+		_notification_tween.tween_callback(_start_notification_pulse.bind(hud_notification))
