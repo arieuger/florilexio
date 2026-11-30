@@ -32,12 +32,27 @@ func _ready():
 	_update_animation(Vector2.ZERO)
 	resync_sound_listener()
 
-func _unhandled_input(event):
+func _unhandled_input(event: InputEvent) -> void:
 	if not movement_enabled:
 		return
 
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		start_auto_move(get_global_mouse_position())
+		var target: Vector2 = get_canvas_transform().affine_inverse() * event.position
+		# Area2D picking runs after unhandled input. Let the interactable own this click.
+		if not _is_interactable_click(target):
+			start_auto_move(target)
+
+
+func _is_interactable_click(target: Vector2) -> bool:
+	var query := PhysicsPointQueryParameters2D.new()
+	query.position = target
+	query.collide_with_bodies = false
+	query.collide_with_areas = true
+	for hit in get_world_2d().direct_space_state.intersect_point(query):
+		var area := hit.collider as Area2D
+		if area.input_pickable and area.is_visible_in_tree() and area.is_in_group(&"interactable_click_area"):
+			return true
+	return false
 
 func _physics_process(delta: float):
 	var direction := Vector2.ZERO

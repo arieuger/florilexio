@@ -15,12 +15,14 @@ var _time_warn_base_y: float
 var _hover_tween: Tween
 var _time_warn_tween: Tween
 var _is_interacting := false
+var _is_hovered := false
 
 func _ready():
 	_time_warn_base_y = time_warn_sprite.position.y
 	_make_hover_ignore_world_tint()
 	hover_sprite.modulate = Color(hover_color.r, hover_color.g, hover_color.b, 0.0)
 	_update_availability()
+	click_area.add_to_group(&"interactable_click_area")
 	if not required_finished_conversation_id.is_empty():
 		ConversationHistory.history_changed.connect(_on_conversation_history_changed)
 		ConversationHistory.history_reloaded.connect(_on_conversation_history_reloaded)
@@ -28,29 +30,35 @@ func _ready():
 	click_area.mouse_exited.connect(_on_mouse_exited)
 	click_area.input_event.connect(_on_input_event)
 
-func _on_mouse_entered():
-	if _is_interacting or not _is_available():
-		return false
+func _on_mouse_entered() -> void:
+	_is_hovered = true
+	_refresh_hover(true)
 
-	var entries := _resolve_entries()
-	if entries.is_empty():
+
+func _on_mouse_exited() -> void:
+	_is_hovered = false
+	_refresh_hover()
+
+
+func _refresh_hover(play_sound := false) -> void:
+	if not _is_hovered or _is_interacting or not _is_available():
+		_fade_tweens_to(0.0)
 		return
 
+	var entries := _resolve_entries()
+	var tint := hover_color if not entries.is_empty() else Color(0.5, 0.5, 0.5, 0.75)
+	hover_sprite.modulate = Color(tint.r, tint.g, tint.b, hover_sprite.modulate.a)
 	var has_time_cost := entries.any(func(entry: ConversationEntry) -> bool:
 		return entry.conversation.time_cost_blocks > 0.0
 	)
 
-	SoundManager.play_simple_sound("Actions/Hover")
-	_fade_tweens_to(hover_color.a, has_time_cost)
+	if play_sound and not entries.is_empty():
+		SoundManager.play_simple_sound("Actions/Hover")
+	_fade_tweens_to(tint.a, has_time_cost)
 
-func _on_mouse_exited():
-	_fade_tweens_to(0.0)
 
 func _on_input_event(viewport, event, _shape_idx):
-	if not _can_interact():
-		return
-
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and _can_interact():
 		viewport.set_input_as_handled()
 		_interact()
 
@@ -108,7 +116,7 @@ func _interact() -> void:
 
 func _finish_interaction() -> void:
 	_is_interacting = false
-	_fade_tweens_to(0.0)
+	_refresh_hover()
 
 ## Para clases herdadas, según necesidade específica
 func _on_conversation_finished(_conversation_id: StringName) -> void:
@@ -127,6 +135,7 @@ func _update_availability() -> void:
 	click_area.monitorable = available
 
 	if not available:
+		_is_hovered = false
 		_fade_tweens_to(0.0)
 
 

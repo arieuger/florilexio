@@ -55,6 +55,7 @@ func _ready() -> void:
 	name_label.visible = false
 	FlorilexioManager.knowledge_changed.connect(_on_knowledge_changed)
 	_refresh_collection_availability()
+	click_area.add_to_group(&"interactable_click_area")
 	click_area.mouse_entered.connect(_on_mouse_entered)
 	click_area.mouse_exited.connect(_on_mouse_exited)
 	click_area.input_event.connect(_on_input_event)

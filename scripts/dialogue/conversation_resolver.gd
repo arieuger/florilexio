@@ -14,14 +14,13 @@ static func resolve_entries(profile: DialogueProfile, context: ConversationConte
 
 	var regular_candidates: Array[ConversationEntry] = []
 	var fallback_candidates: Array[ConversationEntry] = []
-	var rejection_messages: Array[String] = []
-
 	for index in range(profile.entries.size()):
 		var entry := profile.entries[index]
-		var rejection_reason := _get_rejection_reason(entry, context)
-
-		if not rejection_reason.is_empty():
-			rejection_messages.append("entry %d (%s): %s" % [index, _get_entry_label(entry), rejection_reason])
+		var configuration_error := _get_configuration_error(entry)
+		if not configuration_error.is_empty():
+			push_warning("ConversationResolver: profile '%s', entry %d: %s" % [profile.profile_id, index, configuration_error])
+			continue
+		if not _get_unavailability_reason(entry, context).is_empty():
 			continue
 
 		if entry.is_fallback:
@@ -34,12 +33,6 @@ static func resolve_entries(profile: DialogueProfile, context: ConversationConte
 		candidates = fallback_candidates
 
 	if candidates.is_empty():
-		var details := "profile has no entries"
-
-		if not rejection_messages.is_empty():
-			details = "\n- " + "\n- ".join(rejection_messages)
-
-		push_warning("ConversationResolver: profile '%s' has no eligible conversation. %s" % [profile.profile_id, details])
 		return []
 		
 	var highest_priority := candidates[0].priority
@@ -103,6 +96,10 @@ static func _get_rejection_reason(entry: ConversationEntry, context: Conversatio
 	if not configuration_error.is_empty():
 		return configuration_error
 
+	return _get_unavailability_reason(entry, context)
+
+
+static func _get_unavailability_reason(entry: ConversationEntry, context: ConversationContext) -> String:
 	var conversation := entry.conversation
 
 	if not entry.repeatable and ConversationHistory.has_finished(conversation.conversation_id):
@@ -150,16 +147,3 @@ static func _get_configuration_error(entry: ConversationEntry) -> String:
 		return conversation_errors[0]
 
 	return ""
-
-
-static func _get_entry_label(entry: ConversationEntry) -> String:
-	if entry == null:
-		return "<null entry>"
-
-	if entry.conversation == null:
-		return "<null conversation>"
-
-	if entry.conversation.conversation_id.is_empty():
-		return "<empty conversation_id>"
-
-	return str(entry.conversation.conversation_id)
