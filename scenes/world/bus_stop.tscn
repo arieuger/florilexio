@@ -261,6 +261,7 @@ hover_color = Color(0.98475677, 0.7974169, 0.81632286, 0.7490196)
 position = Vector2(0, -13)
 speaker_id = &"bus_waiter"
 balloon_color = Color(0.81773794, 0.58109194, 0.54257977, 1)
+voice_type = 5.0
 
 [node name="InteractionPoint" parent="YSortables/Marquee/BusWaiter/NPC" index="1" unique_id=222721431]
 position = Vector2(-6, 4)
