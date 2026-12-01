@@ -29,12 +29,12 @@
 [ext_resource type="Script" uid="uid://cpxge4at5rapc" path="res://scripts/world/grass_area.gd" id="26_y4r3u"]
 [ext_resource type="PackedScene" uid="uid://cn0kbnywofiwo" path="res://scenes/world/firefly.tscn" id="30_sl8ky"]
 [ext_resource type="Resource" uid="uid://bxu2hh44ed7j7" path="res://resources/dialogues/park/wind.tres" id="31_52hl2"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/plants/fiuncho.tscn" id="fiuncho_plant"]
+[ext_resource type="PackedScene" uid="uid://ct0s801fs50xx" path="res://scenes/interactables/plants/fiuncho.tscn" id="fiuncho_plant"]
 [ext_resource type="Resource" path="res://resources/dialogues/park/fiuncho.tres" id="fiuncho_thought"]
-[ext_resource type="Script" path="res://scripts/dialogue/conversation_entry.gd" id="plant_conversation_entry"]
-[ext_resource type="Script" path="res://scripts/dialogue/conditions/conversation_condition.gd" id="plant_condition"]
-[ext_resource type="Script" path="res://scripts/dialogue/conditions/condition_group.gd" id="plant_condition_group"]
-[ext_resource type="Script" path="res://scripts/dialogue/conditions/inventory_has_condition.gd" id="plant_inventory_condition"]
+[ext_resource type="Script" uid="uid://cajmaj3yvf36d" path="res://scripts/dialogue/conditions/conversation_condition.gd" id="plant_condition"]
+[ext_resource type="Script" uid="uid://b7quctdo3ui46" path="res://scripts/dialogue/conditions/condition_group.gd" id="plant_condition_group"]
+[ext_resource type="Script" uid="uid://bjgo1b0t5uf5o" path="res://scripts/dialogue/conversation_entry.gd" id="plant_conversation_entry"]
+[ext_resource type="Script" uid="uid://c80jbqn0w3lt2" path="res://scripts/dialogue/conditions/inventory_has_condition.gd" id="plant_inventory_condition"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_left"]
 a = Vector2(0, 104)
@@ -56,7 +56,7 @@ b = Vector2(115, 98)
 a = Vector2(246, 110)
 b = Vector2(112, 98)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wmh8e"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r2kch"]
 resource_local_to_scene = true
 size = Vector2(30, 14)
 
@@ -66,9 +66,26 @@ size = Vector2(37, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_weyec"]
 size = Vector2(10, 3)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sl8ky"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3sex"]
 resource_local_to_scene = true
 size = Vector2(7.75, 10.25)
+
+[sub_resource type="Resource" id="empty_bottle"]
+script = ExtResource("plant_inventory_condition")
+target_id = &"plastic_bottle"
+
+[sub_resource type="Resource" id="fiuncho_thought_conditions"]
+script = ExtResource("plant_condition_group")
+conditions = Array[ExtResource("plant_condition")]([SubResource("empty_bottle")])
+
+[sub_resource type="Resource" id="fiuncho_collection_entry"]
+script = ExtResource("plant_conversation_entry")
+conversation = ExtResource("fiuncho_thought")
+condition_group = SubResource("fiuncho_thought_conditions")
+
+[sub_resource type="Resource" id="hiperico_collection_entry"]
+script = ExtResource("plant_conversation_entry")
+conversation = ExtResource("17_wmh8e")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jc6it"]
 size = Vector2(141, 29)
@@ -147,23 +164,6 @@ source_geometry_mode = 1
 source_geometry_group_name = &"nav_obstacle"
 agent_radius = 2.5
 
-[sub_resource type="Resource" id="empty_bottle"]
-script = ExtResource("plant_inventory_condition")
-target_id = &"plastic_bottle"
-
-[sub_resource type="Resource" id="fiuncho_thought_conditions"]
-script = ExtResource("plant_condition_group")
-conditions = Array[ExtResource("plant_condition")]([SubResource("empty_bottle")])
-
-[sub_resource type="Resource" id="fiuncho_collection_entry"]
-script = ExtResource("plant_conversation_entry")
-conversation = ExtResource("fiuncho_thought")
-condition_group = SubResource("fiuncho_thought_conditions")
-
-[sub_resource type="Resource" id="hiperico_collection_entry"]
-script = ExtResource("plant_conversation_entry")
-conversation = ExtResource("17_wmh8e")
-
 [node name="Park" type="Node2D" unique_id=643443187]
 
 [node name="ParkBase" type="Sprite2D" parent="." unique_id=2086734687]
@@ -239,7 +239,7 @@ texture = ExtResource("6_lsh6y")
 
 [node name="CollisionShape2D" parent="YSortables/Font/NPC/ClickArea" parent_id_path=PackedInt32Array(2036821595, 474706418) index="0" unique_id=654827359]
 position = Vector2(1, 0)
-shape = SubResource("RectangleShape2D_wmh8e")
+shape = SubResource("RectangleShape2D_r2kch")
 
 [node name="TimeWarn" parent="YSortables/Font/NPC" index="4" unique_id=280577781]
 position = Vector2(0, -15)
@@ -371,7 +371,7 @@ texture = ExtResource("11_2q76u")
 
 [node name="CollisionShape2D" parent="YSortables/TerracePoster/NPC/ClickArea" parent_id_path=PackedInt32Array(1111542579, 474706418) index="0" unique_id=654827359]
 position = Vector2(-1.875, -4.875)
-shape = SubResource("RectangleShape2D_sl8ky")
+shape = SubResource("RectangleShape2D_k3sex")
 
 [node name="Romeu" parent="YSortables" unique_id=1219994463 instance=ExtResource("12_ynua0")]
 position = Vector2(202, 149)
@@ -381,7 +381,7 @@ collection_id = &"romeu1"
 position = Vector2(214, 149)
 collection_id = &"herba_luisa1"
 
-[node name="Fiuncho" parent="YSortables" instance=ExtResource("fiuncho_plant")]
+[node name="Fiuncho" parent="YSortables" unique_id=418671699 instance=ExtResource("fiuncho_plant")]
 position = Vector2(226, 149)
 collection_id = &"fiuncho1"
 post_collection_entry = SubResource("fiuncho_collection_entry")
@@ -397,6 +397,7 @@ position = Vector2(0, -12)
 script = ExtResource("25_jc6it")
 speaker_id = &"hiperico"
 balloon_color = Color(0.9434667, 0.94595677, 0.69145143, 1)
+voice_type = 6.0
 metadata/_custom_type_script = "uid://bs0a181sb8rvj"
 
 [node name="Tominho" parent="YSortables" unique_id=727921110 instance=ExtResource("16_kuagl")]
@@ -431,7 +432,6 @@ conversation = ExtResource("31_52hl2")
 metadata/_edit_group_ = true
 
 [node name="Marker2D" type="Marker2D" parent="YSortables/Wind" unique_id=1453647555]
-position = Vector2(0, 0)
 script = ExtResource("25_jc6it")
 speaker_id = &"wind"
 balloon_color = Color(0.7607843, 0.7607843, 0.7607843, 0.79607844)
