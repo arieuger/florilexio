@@ -169,10 +169,24 @@
 	</object>
 	<object class="MixerBusEffectChain" id="{076dd038-3e22-4cd2-b844-b4e9c3e1a352}">
 		<relationship name="effects">
+			<destination>{34157c60-7a32-470c-bef7-561818795646}</destination>
 			<destination>{f212fb66-9229-429e-ae07-d3861cf8140b}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{aa0a8d3f-c13d-4735-bf6b-3700c6ab6540}" />
 	<object class="MixerBusFader" id="{60f33e3b-deb7-42e2-88b5-d130ac9fb97a}" />
+	<object class="PannerEffect" id="{34157c60-7a32-470c-bef7-561818795646}">
+		<relationship name="modulators">
+			<destination>{1dfee0f5-7024-4bf3-8c4b-41be3dd34e5c}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusFader" id="{f212fb66-9229-429e-ae07-d3861cf8140b}" />
+	<object class="RandomizerModulator" id="{1dfee0f5-7024-4bf3-8c4b-41be3dd34e5c}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>stereoPan</value>
+		</property>
+		<property name="amount">
+			<value>70.5</value>
+		</property>
+	</object>
 </objects>

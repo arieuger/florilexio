@@ -439,4 +439,5 @@ func _refresh_notification_visibility() -> void:
 
 	if hud_notification:
 		_notification_tween = UITweens.pop_tween(hud_notification, notification_y)
+		SoundManager.play_simple_sound("Notebook/Updated Notebook")
 		_notification_tween.tween_callback(_start_notification_pulse.bind(hud_notification))
