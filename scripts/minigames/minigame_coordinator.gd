@@ -35,6 +35,9 @@ func play_minigame(context: MinigameContext) -> MinigameResult:
 	var result: MinigameResult = await minigame.finished
 	if minigame.time_cost_requested.is_connected(_on_minigame_time_cost_requested):
 		minigame.time_cost_requested.disconnect(_on_minigame_time_cost_requested)
+	# Se hai accións posteriores, agardan a que desapareza o minixogo
+	if minigame.is_inside_tree():
+		await minigame.tree_exited
 	_restore_player_movement_after_minigame()
 	_active_minigame = null
 	return result

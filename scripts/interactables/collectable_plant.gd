@@ -231,11 +231,37 @@ func _on_collection_minigame_completed() -> void:
 			if finished and not show_collection_notice_after_conversation:
 				return
 
-	DialogueBalloonCoordinator.show_info_dialogue(
-		"plant_collected",
-		{"plant_name": _get_localized_plant_display_name()},
-		1.5
-	)
+	_show_collection_notice()
+
+
+func _show_collection_notice() -> void:
+	var plant_name := _get_localized_plant_display_name()
+	if plant_name.is_empty():
+		return
+
+	var notice := name_label.duplicate(0) as Label
+	notice.name = "CollectionNotice"
+	notice.text = plant_name
+	notice.add_theme_color_override("font_color", Color("#91ed75"))
+	notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(notice)
+	notice.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	notice.reset_size()
+	var plant_sprite: Sprite2D = $Sprite2D
+	var sprite_top := to_local(plant_sprite.to_global(plant_sprite.get_rect().position)).y
+	notice.position = Vector2(-roundf(notice.size.x / 2.0), roundf(sprite_top - notice.size.y))
+	notice.pivot_offset = notice.size * 0.5
+	notice.show()
+
+	var start_y := notice.position.y
+	var tween := notice.create_tween()
+	tween.tween_method(func(y: float) -> void: notice.position.y = roundf(y), start_y, start_y - 16.0, 0.65)
+	tween.parallel().tween_property(notice, "modulate:a", 0.0, 0.3).set_delay(0.35)
+	tween.tween_callback(notice.queue_free)
+
+	var pulse := notice.create_tween().set_trans(Tween.TRANS_SINE)
+	pulse.tween_property(notice, "scale", Vector2.ONE * 1.22, 0.1)
+	pulse.tween_property(notice, "scale", Vector2.ONE, 0.16)
 
 
 func _on_collection_minigame_closed() -> void:

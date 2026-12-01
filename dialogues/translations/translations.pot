@@ -106,10 +106,6 @@ msgid "que o [shake rate=20 level=5]tempo[/shake] voa como voa o vento!."
 msgstr ""
 
 #: dialogues/info.dialogue
-msgid "Conseguiches {plant_name}!"
-msgstr ""
-
-#: dialogues/info.dialogue
 msgid "Se arraiar, se arraiará"
 msgstr ""
 

@@ -114,10 +114,6 @@ msgstr ""
 "because [shake rate=20 level=5]time[/shake] flies just like the wind does!."
 
 #: dialogues/info.dialogue
-msgid "Conseguiches {plant_name}!"
-msgstr "You got {plant_name}!"
-
-#: dialogues/info.dialogue
 msgid "Se arraiar, se arraiará"
 msgstr "If dawn breaks, break it will,"
 
