@@ -30,6 +30,11 @@
 [ext_resource type="PackedScene" uid="uid://cn0kbnywofiwo" path="res://scenes/world/firefly.tscn" id="30_sl8ky"]
 [ext_resource type="Resource" uid="uid://bxu2hh44ed7j7" path="res://resources/dialogues/park/wind.tres" id="31_52hl2"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/plants/fiuncho.tscn" id="fiuncho_plant"]
+[ext_resource type="Resource" path="res://resources/dialogues/park/fiuncho.tres" id="fiuncho_thought"]
+[ext_resource type="Script" path="res://scripts/dialogue/conversation_entry.gd" id="plant_conversation_entry"]
+[ext_resource type="Script" path="res://scripts/dialogue/conditions/conversation_condition.gd" id="plant_condition"]
+[ext_resource type="Script" path="res://scripts/dialogue/conditions/condition_group.gd" id="plant_condition_group"]
+[ext_resource type="Script" path="res://scripts/dialogue/conditions/inventory_has_condition.gd" id="plant_inventory_condition"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_left"]
 a = Vector2(0, 104)
@@ -141,6 +146,23 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(120, 76, 88, 77, 0, 87,
 source_geometry_mode = 1
 source_geometry_group_name = &"nav_obstacle"
 agent_radius = 2.5
+
+[sub_resource type="Resource" id="empty_bottle"]
+script = ExtResource("plant_inventory_condition")
+target_id = &"plastic_bottle"
+
+[sub_resource type="Resource" id="fiuncho_thought_conditions"]
+script = ExtResource("plant_condition_group")
+conditions = Array[ExtResource("plant_condition")]([SubResource("empty_bottle")])
+
+[sub_resource type="Resource" id="fiuncho_collection_entry"]
+script = ExtResource("plant_conversation_entry")
+conversation = ExtResource("fiuncho_thought")
+condition_group = SubResource("fiuncho_thought_conditions")
+
+[sub_resource type="Resource" id="hiperico_collection_entry"]
+script = ExtResource("plant_conversation_entry")
+conversation = ExtResource("17_wmh8e")
 
 [node name="Park" type="Node2D" unique_id=643443187]
 
@@ -362,12 +384,13 @@ collection_id = &"herba_luisa1"
 [node name="Fiuncho" parent="YSortables" instance=ExtResource("fiuncho_plant")]
 position = Vector2(226, 149)
 collection_id = &"fiuncho1"
-collection_info_title = "fiuncho_collected"
+post_collection_entry = SubResource("fiuncho_collection_entry")
+show_collection_notice_after_conversation = false
 
 [node name="Hiperico" parent="YSortables" unique_id=1109796564 instance=ExtResource("15_rs8wy")]
 position = Vector2(102, 134)
 collection_id = &"hiperico1"
-post_collection_conversation = ExtResource("17_wmh8e")
+post_collection_entry = SubResource("hiperico_collection_entry")
 
 [node name="DialogueSpeaker" type="Marker2D" parent="YSortables/Hiperico" unique_id=1104115569]
 position = Vector2(0, -12)

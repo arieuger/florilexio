@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://6qqi0siogs7u"
+path="res://.godot/imported/fiuncho.dialogue-87240e9d40bfdbab6978b1c45cc46bc7.tres"
+
+[deps]
+
+source_file="res://dialogues/scene2/fiuncho.dialogue"
+dest_files=["res://.godot/imported/fiuncho.dialogue-87240e9d40bfdbab6978b1c45cc46bc7.tres"]
+
+[params]
+
+defaults=true

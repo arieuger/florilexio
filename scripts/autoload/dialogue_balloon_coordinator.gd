@@ -192,8 +192,9 @@ func resolve_line_speaker(character: String) -> DialogueSpeaker:
 
 func apply_line_speaker(balloon: Node, character: String) -> bool:
 	var requested_speaker_id := StringName(character.strip_edges())
+	var is_thought := requested_speaker_id == &"player" and _is_player_thought()
 
-	if requested_speaker_id == &"player":
+	if requested_speaker_id == &"player" and not is_thought:
 		active_speaker_id = &"player"
 
 		if balloon.has_method("set_player_presentation"):
@@ -207,7 +208,7 @@ func apply_line_speaker(balloon: Node, character: String) -> bool:
 		return true
 
 	if balloon.has_method("set_world_presentation"):
-		balloon.set_world_presentation()
+		balloon.set_world_presentation(is_thought)
 
 	var speaker := resolve_line_speaker(character)
 	if not is_instance_valid(speaker):
@@ -256,15 +257,20 @@ func _prepare_initial_speaker_balloon(balloon: Node, speaker_id: StringName) -> 
 
 	SoundManager.set_global_parameter("VoiceType", speaker.voice_type)
 	await _prepare_world_balloon(
-		balloon, speaker.global_position, speaker.balloon_color, speaker.balloon_side
+		balloon, speaker.global_position, speaker.balloon_color, speaker.balloon_side, _is_player_thought()
 	)
+
+
+func _is_player_thought() -> bool:
+	return active_conversation != null and active_conversation.presentation == ConversationDefinition.Presentation.THOUGHT
 
 
 func _prepare_world_balloon(
 	balloon: Node,
 	world_position: Vector2,
 	balloon_color: Color,
-	balloon_side := DialogueSpeaker.BalloonSide.AUTO
+	balloon_side := DialogueSpeaker.BalloonSide.AUTO,
+	is_thought := false
 ) -> void:
 	if is_instance_valid(balloon) and "visible" in balloon:
 		balloon.visible = false
@@ -277,7 +283,7 @@ func _prepare_world_balloon(
 		return
 
 	if balloon.has_method("set_world_presentation"):
-		balloon.set_world_presentation()
+		balloon.set_world_presentation(is_thought)
 
 	if balloon.has_method("set_balloon_color"):
 		balloon.set_balloon_color(balloon_color)

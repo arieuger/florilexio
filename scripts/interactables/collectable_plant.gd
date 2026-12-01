@@ -28,8 +28,8 @@ class_name CollectablePlant
 @export_group("")
 
 @export var pre_collection_conversation: ConversationDefinition
-@export var post_collection_conversation: ConversationDefinition
-@export var collection_info_title := ""
+@export var post_collection_entry: ConversationEntry
+@export var show_collection_notice_after_conversation := true
 
 @onready var hover_sprite: Sprite2D = $HoverSprite
 @onready var name_label: Label = $NameLabel
@@ -223,12 +223,13 @@ func _on_collection_minigame_completed() -> void:
 	_fade_hover_to(0.0)
 	_set_name_label_visible(false)
 
-	if post_collection_conversation:
-		await DialogueBalloonCoordinator.play(post_collection_conversation, [self])
-
-	if not collection_info_title.is_empty():
-		if await DialogueBalloonCoordinator.show_info_dialogue(collection_info_title):
-			return
+	if post_collection_entry and post_collection_entry.conversation:
+		var context := ConversationContext.create(self, get_tree().current_scene)
+		var conditions := post_collection_entry.condition_group
+		if conditions == null or conditions.is_met(context):
+			var finished := await DialogueBalloonCoordinator.play(post_collection_entry.conversation, [self])
+			if finished and not show_collection_notice_after_conversation:
+				return
 
 	DialogueBalloonCoordinator.show_info_dialogue(
 		"plant_collected",

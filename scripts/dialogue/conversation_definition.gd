@@ -2,10 +2,13 @@
 class_name ConversationDefinition
 extends Resource
 
+enum Presentation { DIALOGUE, THOUGHT }
+
 @export var conversation_id: StringName
 @export var dialogue_resource: DialogueResource
 @export var start_title = "start"
 @export var initial_speaker_id: StringName
+@export var presentation := Presentation.DIALOGUE
 
 ## Time blocks charged once when this conversation finishes normally. Zero is free.
 @export_range(0.0, 48.0, 0.1, "or_greater") var time_cost_blocks: float = 0.0
@@ -30,5 +33,7 @@ func get_validation_errors() -> PackedStringArray:
 
 	if initial_speaker_id.is_empty():
 		errors.append("initial_speaker_id is empty")
+	elif presentation == Presentation.THOUGHT and initial_speaker_id != &"player":
+		errors.append("thoughts require the player as initial speaker")
 
 	return errors

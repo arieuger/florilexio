@@ -4,6 +4,8 @@ extends CanvasLayer
 signal external_option_selected(index: int)
 
 const ARROW_TIP_INSET := 5.0
+const THOUGHT_TIP_INSET := 5.0
+const THOUGHT_VERTICAL_GAP := 1.0
 const MIN_BALLOON_WIDTH := 56.0
 
 ## The dialogue resource
@@ -58,6 +60,7 @@ var _locale: String = TranslationServer.get_locale()
 var _balloon_world_position: Vector2
 var _balloon_side := DialogueSpeaker.BalloonSide.AUTO
 var _follows_world_position := false
+var _is_thought := false
 var _extends_left := false
 var _has_chosen_direction := false
 
@@ -87,6 +90,7 @@ var mutation_cooldown: Timer = Timer.new()
 @onready var balloon: Control = get_node_or_null("%Balloon") as Control
 @onready var balloon_layout: MarginContainer = $Balloon/MarginContainer
 @onready var balloon_arrow: TextureRect = $Balloon/Arrow
+@onready var speech_texture := balloon_arrow.texture
 
 ## The label showing the name of the currently speaking character
 @onready var character_label: RichTextLabel = get_node_or_null("%CharacterLabel") as RichTextLabel
@@ -103,6 +107,8 @@ var mutation_cooldown: Timer = Timer.new()
 
 func _ready() -> void:
 	balloon.hide()
+	if _follows_world_position:
+		set_world_presentation(_is_thought)
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
 
 	# If the responses menu doesn't have a next action set, use this one
@@ -317,9 +323,15 @@ func next(next_id: String) -> void:
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
 
 
-func set_world_presentation() -> void:
+func set_world_presentation(is_thought := false) -> void:
 	_follows_world_position = true
+	_is_thought = is_thought
 	show_progress_indicator = true
+	if not is_instance_valid(balloon_arrow):
+		return
+
+	balloon_arrow.texture = preload("res://assets/sprites/ui/balloon_thinking.png") if is_thought else speech_texture
+	balloon_arrow.size = balloon_arrow.texture.get_size()
 
 	if is_instance_valid(progress):
 		var progress_container := progress.get_parent() as Control
@@ -329,6 +341,7 @@ func set_world_presentation() -> void:
 
 func set_player_presentation() -> void:
 	_follows_world_position = false
+	_is_thought = false
 	show_progress_indicator = false
 
 	if is_instance_valid(progress):
@@ -359,6 +372,9 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 
 
 func _on_dialogue_label_spoke(_letter: String, _letter_index: int, _speed: float) -> void:
+	if _is_thought:
+		return
+
 	_letter_count = _letter_count + 1
 	
 	if _letter_index <= 0:
@@ -460,8 +476,9 @@ func _layout_balloon() -> void:
 	var width_limit := minf(max_balloon_width, bounds.size.x)
 	if _follows_world_position:
 		var anchor := (get_viewport().get_canvas_transform() * _balloon_world_position).round()
-		var space_to_right := bounds.end.x - anchor.x + ARROW_TIP_INSET
-		var space_to_left := anchor.x - bounds.position.x + ARROW_TIP_INSET + 1.0
+		var tip_inset := _get_tip_inset()
+		var space_to_right := bounds.end.x - anchor.x + tip_inset
+		var space_to_left := anchor.x - bounds.position.x + tip_inset + 1.0
 		if not _has_chosen_direction:
 			if _balloon_side == DialogueSpeaker.BalloonSide.AUTO:
 				var desired_width := minf(natural_width, width_limit)
@@ -482,23 +499,28 @@ func _update_balloon_position() -> void:
 		return
 	var bounds := get_viewport().get_visible_rect().grow(-screen_margin)
 	var box_size := panel_container.size
+	var tip_inset := _get_tip_inset()
+	var vertical_gap := THOUGHT_VERTICAL_GAP if _is_thought else 0.0
 	var position := Vector2(bounds.get_center().x - box_size.x / 2.0, bounds.end.y - box_size.y)
 	var extent := box_size
 	balloon_arrow.visible = _follows_world_position
 	if _follows_world_position:
-		var tip_x := box_size.x - ARROW_TIP_INSET - 1.0 if _extends_left else ARROW_TIP_INSET
-		var tip_offset := Vector2(tip_x, box_size.y + balloon_arrow.size.y - 1.0)
+		var tip_x := box_size.x - tip_inset - 1.0 if _extends_left else tip_inset
+		var tip_offset := Vector2(tip_x, box_size.y + vertical_gap + balloon_arrow.size.y - 1.0)
 		position = (get_viewport().get_canvas_transform() * _balloon_world_position).round() - tip_offset
-		extent.y += balloon_arrow.size.y
+		extent.y += vertical_gap + balloon_arrow.size.y
 		balloon_arrow.flip_h = _extends_left
 	balloon_layout.position = position.clamp(
 		bounds.position, (bounds.end - extent).max(bounds.position)
 	).round()
 	if _follows_world_position:
-		var arrow_x := ARROW_TIP_INSET - balloon_arrow.size.x + 1.0
+		var arrow_x := tip_inset - balloon_arrow.size.x + 1.0
 		if _extends_left:
-			arrow_x = box_size.x - ARROW_TIP_INSET - 1.0
-		balloon_arrow.position = balloon_layout.position + Vector2(arrow_x, box_size.y)
+			arrow_x = box_size.x - tip_inset - 1.0
+		balloon_arrow.position = balloon_layout.position + Vector2(arrow_x, box_size.y + vertical_gap)
+
+func _get_tip_inset() -> float:
+	return THOUGHT_TIP_INSET if _is_thought else ARROW_TIP_INSET
 
 func set_balloon_color(color: Color) -> void:
 	if not is_instance_valid(panel_container):
