@@ -208,7 +208,7 @@ func _select_entry(entries: Array[ConversationEntry]) -> ConversationEntry:
 	for entry in entries:
 		options.append(entry.selection_text)
 
-	options.append("[Irse]")
+	options.append("[Pirar.]")
 	
 	var selected_index: int = await DialogueBalloonCoordinator.choose_player_option(options)
 	if selected_index < 0 or selected_index >= entries.size():
