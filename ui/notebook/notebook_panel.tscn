@@ -30,6 +30,16 @@
 [ext_resource type="Texture2D" uid="uid://cp57t0nrrarda" path="res://assets/sprites/ui/buttons/inventory-marker-toggled.png" id="19_skers"]
 [ext_resource type="Texture2D" uid="uid://cegvcccobnw26" path="res://assets/sprites/ui/buttons/inventory-marker-hovered.png" id="20_kkav6"]
 [ext_resource type="Texture2D" uid="uid://cl6480ja36k2a" path="res://assets/sprites/ui/red_point.png" id="21_ajviy"]
+[ext_resource type="PackedScene" path="res://ui/notebook/florilexio/pages/hiperico/hiperico_page_01.tscn" id="hiperico_1"]
+[ext_resource type="PackedScene" path="res://ui/notebook/florilexio/pages/hiperico/hiperico_page_02.tscn" id="hiperico_2"]
+[ext_resource type="PackedScene" path="res://ui/notebook/florilexio/pages/fiuncho/fiuncho_page_01.tscn" id="fiuncho_1"]
+[ext_resource type="PackedScene" path="res://ui/notebook/florilexio/pages/fiuncho/fiuncho_page_02.tscn" id="fiuncho_2"]
+[ext_resource type="PackedScene" path="res://ui/notebook/florilexio/pages/santa_maria/santa_maria_page_01.tscn" id="santa_maria_1"]
+[ext_resource type="PackedScene" path="res://ui/notebook/florilexio/pages/santa_maria/santa_maria_page_02.tscn" id="santa_maria_2"]
+[ext_resource type="PackedScene" path="res://ui/notebook/florilexio/pages/tominho/tominho_page_01.tscn" id="tominho_1"]
+[ext_resource type="PackedScene" path="res://ui/notebook/florilexio/pages/tominho/tominho_page_02.tscn" id="tominho_2"]
+[ext_resource type="PackedScene" path="res://ui/notebook/florilexio/pages/ruda/ruda_page_01.tscn" id="ruda_1"]
+[ext_resource type="PackedScene" path="res://ui/notebook/florilexio/pages/ruda/ruda_page_02.tscn" id="ruda_2"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_sections"]
 
@@ -154,7 +164,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_florilexio")
-page_scenes = Array[PackedScene]([ExtResource("5_malva_1"), ExtResource("6_malva_2"), ExtResource("11_k2hle"), ExtResource("12_kkav6"), ExtResource("13_lwqge"), ExtResource("14_ajviy"), ExtResource("15_f6a31"), ExtResource("16_ifyuo")])
+page_scenes = Array[PackedScene]([ExtResource("5_malva_1"), ExtResource("6_malva_2"), ExtResource("11_k2hle"), ExtResource("12_kkav6"), ExtResource("13_lwqge"), ExtResource("14_ajviy"), ExtResource("15_f6a31"), ExtResource("16_ifyuo"), ExtResource("hiperico_1"), ExtResource("hiperico_2"), ExtResource("fiuncho_1"), ExtResource("fiuncho_2"), ExtResource("santa_maria_1"), ExtResource("santa_maria_2"), ExtResource("tominho_1"), ExtResource("tominho_2"), ExtResource("ruda_1"), ExtResource("ruda_2")])
 
 [node name="LeftPageSlot" type="Control" parent="CenterContainer/Notebook/FlorilexioPanel" unique_id=1180988183]
 unique_name_in_owner = true
